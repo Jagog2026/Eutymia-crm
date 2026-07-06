@@ -116,8 +116,14 @@ export default function Agenda({ onReportsRefresh, userRole, therapistId }) {
         end.setHours(23, 59, 59, 999);
       }
 
-      const startDateStr = start.toISOString().split('T')[0];
-      const endDateStr = end.toISOString().split('T')[0];
+      // Build date strings from local components — toISOString() shifts to UTC
+      // and can produce the wrong calendar date in UTC- timezones (e.g. Mexico UTC-5/-6).
+      const fmtDate = (d) => {
+        const p = (n) => String(n).padStart(2, '0');
+        return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+      };
+      const startDateStr = fmtDate(start);
+      const endDateStr   = fmtDate(end);
 
       query = query.gte('date', startDateStr).lte('date', endDateStr);
 
@@ -207,8 +213,10 @@ export default function Agenda({ onReportsRefresh, userRole, therapistId }) {
     try {
       const newH = newDate.getHours();
       const newM = newDate.getMinutes();
-      const timeStr = `${String(newH).padStart(2, '0')}:${String(newM).padStart(2, '0')}`;
-      const dateStr = newDate.toISOString().split('T')[0];
+      const pad = (n) => String(n).padStart(2, '0');
+      const timeStr = `${pad(newH)}:${pad(newM)}`;
+      // Use local date components to avoid UTC-offset date shift
+      const dateStr = `${newDate.getFullYear()}-${pad(newDate.getMonth() + 1)}-${pad(newDate.getDate())}`;
 
       const updates = { date: dateStr, time: timeStr };
 

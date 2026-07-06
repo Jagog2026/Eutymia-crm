@@ -49,7 +49,6 @@ export default function NewAppointmentModal({
   const [sessionCount, setSessionCount] = useState(0);
   const [searchResults, setSearchResults] = useState([]);
   const [showResults, setShowResults] = useState(false);
-  const [isSearching, setIsSearching] = useState(false);
   const [isNewPatient, setIsNewPatient] = useState(true);
   const [newPatientDetails, setNewPatientDetails] = useState({ firstName: '', lastName: '' });
 
@@ -58,7 +57,6 @@ export default function NewAppointmentModal({
   // ── Patient search ───────────────────────────────────────────────
   const searchClients = async (searchTerm) => {
     if (isNewPatient) { setSearchResults([]); setShowResults(false); return; }
-    setIsSearching(true);
     try {
       const [{ data: leadsData }, { data: apptData }] = await Promise.all([
         supabase.from('leads').select('id, full_name, phone, email')
@@ -80,8 +78,6 @@ export default function NewAppointmentModal({
       setShowResults(true);
     } catch {
       // silent
-    } finally {
-      setIsSearching(false);
     }
   };
 
@@ -124,15 +120,20 @@ export default function NewAppointmentModal({
         ? therapistId
         : initialDetails?.therapistId || (therapists.length > 0 ? therapists[0].id : '');
 
+    const fmtLocalDate = (d) => {
+      const p = (n) => String(n).padStart(2, '0');
+      return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+    };
+
     if (initialDetails?.id) {
       // Edit mode
-      const d = initialDetails.date ? new Date(initialDetails.date) : new Date();
+      const d = initialDetails.date ? new Date(initialDetails.date + 'T00:00:00') : new Date();
       setAppointment({
         id: initialDetails.id,
         patient_name: initialDetails.patient_name || '',
         patient_phone: initialDetails.patient_phone || '',
         patient_email: initialDetails.patient_email || '',
-        date: d.toISOString().split('T')[0],
+        date: fmtLocalDate(d),
         time: initialDetails.time || '09:00',
         therapist_id: defaultTherapistId,
         service: initialDetails.service || '',
@@ -153,10 +154,10 @@ export default function NewAppointmentModal({
       setIsNewPatient(false);
     } else if (initialDetails) {
       // New from slot
-      const d = initialDetails.date ? new Date(initialDetails.date) : new Date();
+      const d = initialDetails.date ? new Date(initialDetails.date + 'T00:00:00') : new Date();
       setAppointment({
         patient_name: '', patient_phone: '', patient_email: '',
-        date: d.toISOString().split('T')[0],
+        date: fmtLocalDate(d),
         time: initialDetails.time || '09:00',
         therapist_id: defaultTherapistId,
         service: '', branch: '', notes: '', status: 'reservado',
@@ -168,7 +169,7 @@ export default function NewAppointmentModal({
       // New from button
       setAppointment({
         patient_name: '', patient_phone: '', patient_email: '',
-        date: new Date().toISOString().split('T')[0],
+        date: fmtLocalDate(new Date()),
         time: '09:00',
         therapist_id: defaultTherapistId,
         service: '', branch: '', notes: '', status: 'reservado',

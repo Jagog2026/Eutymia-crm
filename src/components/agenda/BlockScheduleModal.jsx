@@ -64,13 +64,20 @@ export default function BlockScheduleModal({ isOpen, onClose, onSave, initialDet
       const start = new Date(startDate);
       const end = new Date(endDate);
 
+      // Use local date components — toISOString() converts to UTC first and
+      // shifts the date when the local timezone is UTC- (e.g. Mexico UTC-5/-6).
+      const padZ = (n) => String(n).padStart(2, '0');
+      const localDate = `${start.getFullYear()}-${padZ(start.getMonth() + 1)}-${padZ(start.getDate())}`;
+      const localTime = `${padZ(start.getHours())}:${padZ(start.getMinutes())}`;
+      const localEndTime = `${padZ(end.getHours())}:${padZ(end.getMinutes())}`;
+
       const appointmentData = {
         therapist_id: initialDetails?.therapistId || null,
         patient_name: 'BLOQUEO',
         service: 'Bloqueo de Agenda',
-        date: start.toISOString().split('T')[0],
-        time: start.toTimeString().split(' ')[0].substring(0, 5),
-        end_time: end.toTimeString().split(' ')[0].substring(0, 5),
+        date: localDate,
+        time: localTime,
+        end_time: localEndTime,
         status: 'blocked',
         notes: reason,
         block_reason: reason,
