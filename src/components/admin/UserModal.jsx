@@ -198,8 +198,8 @@ export default function UserModal({ user, onClose, onSave }) {
 
   return (
     <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
-      <div className="bg-white dark:bg-slate-900 rounded-lg shadow-xl w-full max-w-lg max-h-[90vh] overflow-y-auto">
-        <div className="flex justify-between items-center p-6 border-b sticky top-0 bg-white dark:bg-slate-900">
+      <div className="bg-white dark:bg-[#111111] rounded-lg shadow-xl w-full max-w-lg max-h-[90vh] overflow-y-auto">
+        <div className="flex justify-between items-center p-6 border-b sticky top-0 bg-white dark:bg-[#111111]">
           <h3 className="text-xl font-semibold text-gray-900 dark:text-slate-50">
             {user ? 'Editar Usuario' : 'Nuevo Usuario'}
           </h3>
@@ -309,7 +309,7 @@ export default function UserModal({ user, onClose, onSave }) {
           </div>
 
           {(formData.role === 'therapist' || formData.role === 'therapist_admin') && (
-            <div className="bg-blue-50 dark:bg-slate-800/50 border border-blue-200 dark:border-slate-700 rounded-lg p-4 space-y-3">
+            <div className="bg-blue-50 dark:bg-[#1a1a1a] border border-blue-200 dark:border-slate-700 rounded-lg p-4 space-y-3">
               <label className="block text-sm font-medium text-blue-900 dark:text-slate-300">
                 Asociar con Terapeuta *
               </label>
@@ -321,7 +321,7 @@ export default function UserModal({ user, onClose, onSave }) {
                   className={`flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
                     therapistMode === 'existing'
                       ? 'bg-blue-600 text-white shadow-sm'
-                      : 'bg-white dark:bg-slate-900 text-blue-700 border border-blue-300 hover:bg-blue-100'
+                      : 'bg-white dark:bg-[#111111] text-blue-700 border border-blue-300 hover:bg-blue-100'
                   }`}
                 >
                   <Users size={16} /> Existente
@@ -332,7 +332,7 @@ export default function UserModal({ user, onClose, onSave }) {
                   className={`flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
                     therapistMode === 'new'
                       ? 'bg-blue-600 text-white shadow-sm'
-                      : 'bg-white dark:bg-slate-900 text-blue-700 border border-blue-300 hover:bg-blue-100'
+                      : 'bg-white dark:bg-[#111111] text-blue-700 border border-blue-300 hover:bg-blue-100'
                   }`}
                 >
                   <UserPlus size={16} /> Crear Nuevo
@@ -362,7 +362,7 @@ export default function UserModal({ user, onClose, onSave }) {
                   )}
                 </>
               ) : (
-                <div className="space-y-3 bg-white dark:bg-slate-900 rounded-lg p-3 border border-blue-200">
+                <div className="space-y-3 bg-white dark:bg-[#111111] rounded-lg p-3 border border-blue-200">
                   <div>
                     <label className="block text-xs font-medium text-gray-600 dark:text-slate-400 mb-1">Nombre del Terapeuta *</label>
                     <input
@@ -421,7 +421,7 @@ export default function UserModal({ user, onClose, onSave }) {
           )}
 
           {user && (
-            <div className="flex items-center gap-3 p-4 bg-gray-50 dark:bg-slate-800/50 rounded-lg">
+            <div className="flex items-center gap-3 p-4 bg-gray-50 dark:bg-[#1a1a1a] rounded-lg">
               <input
                 type="checkbox"
                 id="active"
@@ -439,7 +439,7 @@ export default function UserModal({ user, onClose, onSave }) {
             <button
               type="button"
               onClick={onClose}
-              className="px-6 py-2 text-sm font-medium text-gray-700 dark:text-slate-300 bg-white dark:bg-slate-900 border border-gray-300 dark:border-slate-600 rounded-lg hover:bg-gray-50 dark:bg-slate-800/50 transition-colors"
+              className="px-6 py-2 text-sm font-medium text-gray-700 dark:text-slate-300 bg-white dark:bg-[#111111] border border-gray-300 dark:border-slate-600 rounded-lg hover:bg-gray-50 dark:bg-[#1a1a1a] transition-colors"
             >
               Cancelar
             </button>

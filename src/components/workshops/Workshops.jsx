@@ -179,7 +179,7 @@ export default function Workshops() {
               return (
                 <div 
                   key={workshop.id} 
-                  className="bg-white dark:bg-slate-900 rounded-lg shadow-sm border overflow-hidden hover:shadow-md transition-shadow"
+                  className="bg-white dark:bg-[#111111] rounded-lg shadow-sm border overflow-hidden hover:shadow-md transition-shadow"
                 >
                   <div 
                     className="cursor-pointer"
@@ -193,7 +193,7 @@ export default function Workshops() {
                           <Calendar size={48} />
                         </div>
                       )}
-                      <div className="absolute top-4 right-4 bg-white dark:bg-slate-900 px-3 py-1 rounded-full text-xs font-bold text-teal-600 shadow-sm">
+                      <div className="absolute top-4 right-4 bg-white dark:bg-[#111111] px-3 py-1 rounded-full text-xs font-bold text-teal-600 shadow-sm">
                         ${workshop.price}
                       </div>
                     </div>
@@ -294,7 +294,7 @@ export default function Workshops() {
         {/* Registration Modal */}
         {showRegisterModal && workshopForRegistration && (
           <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
-            <div className="bg-white dark:bg-slate-900 rounded-lg shadow-xl w-full max-w-2xl max-h-[80vh] overflow-hidden">
+            <div className="bg-white dark:bg-[#111111] rounded-lg shadow-xl w-full max-w-2xl max-h-[80vh] overflow-hidden">
               <div className="p-6 border-b border-gray-200 dark:border-slate-700 flex items-center justify-between">
                 <div>
                   <h2 className="text-xl font-bold text-gray-900 dark:text-slate-50">Inscribir Lead Pagado</h2>
@@ -329,7 +329,7 @@ export default function Workshops() {
                           key={lead.id}
                           className={`p-4 rounded-lg border-2 transition-all ${
                             alreadyRegistered
-                              ? 'border-gray-200 dark:border-slate-700 bg-gray-50 dark:bg-slate-800/50 opacity-60'
+                              ? 'border-gray-200 dark:border-slate-700 bg-gray-50 dark:bg-[#1a1a1a] opacity-60'
                               : 'border-green-200 bg-green-50 hover:border-green-400 hover:shadow-md cursor-pointer'
                           }`}
                           onClick={() => !alreadyRegistered && registerLead(workshopForRegistration.id, lead)}
@@ -370,7 +370,7 @@ export default function Workshops() {
                 )}
               </div>
 
-              <div className="p-4 border-t border-gray-200 dark:border-slate-700 bg-gray-50 dark:bg-slate-800/50">
+              <div className="p-4 border-t border-gray-200 dark:border-slate-700 bg-gray-50 dark:bg-[#1a1a1a]">
                 <button
                   onClick={closeRegisterModal}
                   className="w-full px-4 py-2 bg-gray-200 dark:bg-slate-700 text-gray-700 dark:text-slate-300 rounded-lg hover:bg-gray-300 transition-colors"
@@ -384,7 +384,7 @@ export default function Workshops() {
       </div>
 
       {/* Sidebar - Paid Leads */}
-      <div className="w-80 bg-gray-50 dark:bg-slate-800/50 border-l p-6 overflow-y-auto hidden xl:block">
+      <div className="w-80 bg-gray-50 dark:bg-[#1a1a1a] border-l p-6 overflow-y-auto hidden xl:block">
         <h2 className="text-lg font-bold text-gray-800 dark:text-slate-200 mb-4 flex items-center gap-2">
           <CheckCircle size={20} className="text-green-600" />
           Leads Pagados
@@ -395,7 +395,7 @@ export default function Workshops() {
 
         <div className="space-y-3">
           {paidLeads.map(lead => (
-            <div key={lead.id} className="bg-white dark:bg-slate-900 p-3 rounded border shadow-sm">
+            <div key={lead.id} className="bg-white dark:bg-[#111111] p-3 rounded border shadow-sm">
               <div className="font-medium text-gray-900 dark:text-slate-50">{lead.name || lead.full_name}</div>
               {lead.email && <div className="text-xs text-gray-500 dark:text-slate-500 mt-1">{lead.email}</div>}
               {lead.phone && <div className="text-xs text-gray-500 dark:text-slate-500">{lead.phone}</div>}

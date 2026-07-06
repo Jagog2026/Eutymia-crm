@@ -116,8 +116,8 @@ export default function BlockScheduleModal({ isOpen, onClose, onSave, initialDet
 
   return (
     <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
-      <div className="bg-white dark:bg-slate-900 rounded-lg shadow-xl w-full max-w-md overflow-hidden">
-        <div className="flex justify-between items-center p-4 border-b border-slate-200 dark:border-slate-800 bg-gray-50 dark:bg-slate-800/50">
+      <div className="bg-white dark:bg-[#111111] rounded-lg shadow-xl w-full max-w-md overflow-hidden">
+        <div className="flex justify-between items-center p-4 border-b border-slate-200 dark:border-slate-800 bg-gray-50 dark:bg-[#1a1a1a]">
           <h3 className="text-lg font-semibold text-gray-800 dark:text-slate-200 flex items-center gap-2">
             <Lock size={20} className="text-red-500" />
             {isEditing ? 'Modificar Bloqueo' : 'Bloquear Horario'}
@@ -201,7 +201,7 @@ export default function BlockScheduleModal({ isOpen, onClose, onSave, initialDet
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 text-sm font-medium text-gray-700 dark:text-slate-300 bg-white dark:bg-slate-900 border border-gray-300 dark:border-slate-600 rounded-md hover:bg-gray-50 dark:bg-slate-800/50"
+              className="px-4 py-2 text-sm font-medium text-gray-700 dark:text-slate-300 bg-white dark:bg-[#111111] border border-gray-300 dark:border-slate-600 rounded-md hover:bg-gray-50 dark:bg-[#1a1a1a]"
             >
               Cancelar
             </button>

@@ -431,7 +431,7 @@ export default function Dashboard({ reportsRefreshKey }) {
                 };
 
                 return (
-                  <div key={app.id} className="flex items-center justify-between p-3 bg-slate-50 dark:bg-slate-800/50 rounded-lg">
+                  <div key={app.id} className="flex items-center justify-between p-3 bg-slate-50 dark:bg-[#1a1a1a] rounded-lg">
                     <div className="flex items-center gap-3">
                       <div className="w-10 h-10 rounded-full bg-teal-100 flex items-center justify-center text-teal-600 font-bold">
                         {initials}

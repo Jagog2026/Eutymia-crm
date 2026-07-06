@@ -94,7 +94,7 @@ export default function WorkshopModal({ workshop, onClose, onSave, onDelete }) {
 
   return (
     <div className="fixed inset-0 bg-black bg-opacity-50 flex justify-center items-center z-50">
-      <div className="bg-white dark:bg-slate-900 rounded-lg shadow-xl w-full max-w-2xl p-6 relative">
+      <div className="bg-white dark:bg-[#111111] rounded-lg shadow-xl w-full max-w-2xl p-6 relative">
         <button onClick={onClose} className="absolute top-4 right-4 text-gray-500 dark:text-slate-500 hover:text-gray-700 dark:text-slate-300">
           <X size={24} />
         </button>

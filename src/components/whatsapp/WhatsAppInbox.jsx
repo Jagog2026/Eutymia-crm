@@ -364,7 +364,7 @@ export default function WhatsAppInbox() {
     <div className="flex h-full bg-gray-100 dark:bg-slate-800 rounded-2xl overflow-hidden border border-slate-200 shadow-xl">
       {/* ═══ Lista de conversaciones ═══ */}
       <div
-        className={`w-full md:w-96 bg-white dark:bg-slate-900 border-r flex flex-col ${
+        className={`w-full md:w-96 bg-white dark:bg-[#111111] border-r flex flex-col ${
           isMobileView && selectedLead ? 'hidden md:flex' : 'flex'
         }`}
       >
@@ -401,13 +401,13 @@ export default function WhatsAppInbox() {
               placeholder="Buscar conversación..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-10 pr-4 py-2 border border-gray-200 dark:border-slate-700 rounded-full text-sm focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent bg-white dark:bg-slate-900"
+              className="w-full pl-10 pr-4 py-2 border border-gray-200 dark:border-slate-700 rounded-full text-sm focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent bg-white dark:bg-[#111111]"
             />
           </div>
 
           {/* Modal nuevo chat */}
           {showNewChat && (
-            <div className="mt-3 p-3 bg-white dark:bg-slate-900 rounded-xl border border-green-200 shadow-lg">
+            <div className="mt-3 p-3 bg-white dark:bg-[#111111] rounded-xl border border-green-200 shadow-lg">
               <div className="flex items-center justify-between mb-2">
                 <span className="text-sm font-semibold text-slate-700">Nuevo mensaje</span>
                 <button onClick={() => setShowNewChat(false)} className="p-1 hover:bg-gray-100 dark:bg-slate-800 rounded-full">
@@ -458,7 +458,7 @@ export default function WhatsAppInbox() {
                 className={`flex items-center gap-3 px-4 py-3 cursor-pointer border-b border-gray-50 transition-colors ${
                   selectedLead?.id === lead.id
                     ? 'bg-green-50 border-l-4 border-l-green-500'
-                    : 'hover:bg-gray-50 dark:bg-slate-800/50'
+                    : 'hover:bg-gray-50 dark:bg-[#1a1a1a]'
                 }`}
               >
                 {/* Avatar */}
@@ -554,7 +554,7 @@ export default function WhatsAppInbox() {
                         className={`max-w-[75%] rounded-lg px-3 py-2 shadow-sm ${
                           isOutbound
                             ? 'bg-[#d9fdd3] rounded-tr-none'
-                            : 'bg-white dark:bg-slate-900 rounded-tl-none'
+                            : 'bg-white dark:bg-[#111111] rounded-tl-none'
                         }`}
                       >
                         {/* Contenido */}
@@ -607,7 +607,7 @@ export default function WhatsAppInbox() {
                       sendMessage();
                     }
                   }}
-                  className="flex-1 px-4 py-2.5 border border-gray-200 dark:border-slate-700 rounded-full text-sm focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent bg-white dark:bg-slate-900"
+                  className="flex-1 px-4 py-2.5 border border-gray-200 dark:border-slate-700 rounded-full text-sm focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent bg-white dark:bg-[#111111]"
                 />
 
                 <button

@@ -98,7 +98,7 @@ export default function BulkWhatsAppModal({ isOpen, onClose, selectedLeads, lead
 
   return (
     <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
-      <div className="bg-white dark:bg-slate-900 rounded-lg shadow-xl w-full max-w-4xl flex flex-col max-h-[90vh]">
+      <div className="bg-white dark:bg-[#111111] rounded-lg shadow-xl w-full max-w-4xl flex flex-col max-h-[90vh]">
         <div className="flex justify-between items-center p-6 border-b">
           <h2 className="text-xl font-semibold text-gray-800 dark:text-slate-200 flex items-center gap-2">
             <MessageCircle className="text-green-600" />
@@ -147,7 +147,7 @@ export default function BulkWhatsAppModal({ isOpen, onClose, selectedLeads, lead
                 <label className="block text-sm font-medium text-gray-700 dark:text-slate-300 mb-1">Mensaje</label>
                 <div className="border rounded-lg overflow-hidden">
                   {/* Toolbar */}
-                  <div className="flex items-center gap-1 p-2 bg-gray-50 dark:bg-slate-800/50 border-b">
+                  <div className="flex items-center gap-1 p-2 bg-gray-50 dark:bg-[#1a1a1a] border-b">
                     <button onClick={() => handleFormat('bold')} className="p-1.5 hover:bg-gray-200 dark:bg-slate-700 rounded" title="Negrita">
                       <Bold size={16} />
                     </button>
@@ -217,7 +217,7 @@ export default function BulkWhatsAppModal({ isOpen, onClose, selectedLeads, lead
           </div>
 
           {/* Right Panel: Recipients */}
-          <div className="w-1/2 p-6 bg-gray-50 dark:bg-slate-800/50 overflow-y-auto">
+          <div className="w-1/2 p-6 bg-gray-50 dark:bg-[#1a1a1a] overflow-y-auto">
             <h3 className="font-medium text-gray-900 dark:text-slate-50 mb-3 flex items-center justify-between">
               Destinatarios ({recipientCount})
               <span className="text-xs font-normal text-gray-500 dark:text-slate-500">
@@ -229,7 +229,7 @@ export default function BulkWhatsAppModal({ isOpen, onClose, selectedLeads, lead
               {recipients.map(lead => {
                 const phone = lead.whatsapp_line || lead.phone;
                 return (
-                  <div key={lead.id} className="flex items-center justify-between p-3 bg-white dark:bg-slate-900 rounded-lg border shadow-sm hover:shadow-md transition-shadow">
+                  <div key={lead.id} className="flex items-center justify-between p-3 bg-white dark:bg-[#111111] rounded-lg border shadow-sm hover:shadow-md transition-shadow">
                     <div>
                       <p className="font-medium text-gray-900 dark:text-slate-50">{lead.full_name || lead.name}</p>
                       <p className="text-sm text-gray-500 dark:text-slate-500 flex items-center gap-1">
@@ -254,7 +254,7 @@ export default function BulkWhatsAppModal({ isOpen, onClose, selectedLeads, lead
               })}
               
               {recipients.length === 0 && (
-                <div className="text-center py-8 text-gray-500 dark:text-slate-500 bg-white dark:bg-slate-900 rounded-lg border border-dashed">
+                <div className="text-center py-8 text-gray-500 dark:text-slate-500 bg-white dark:bg-[#111111] rounded-lg border border-dashed">
                   No hay destinatarios seleccionados con número de teléfono válido.
                 </div>
               )}
@@ -262,7 +262,7 @@ export default function BulkWhatsAppModal({ isOpen, onClose, selectedLeads, lead
           </div>
         </div>
 
-        <div className="p-6 border-t bg-white dark:bg-slate-900 rounded-b-lg flex justify-end">
+        <div className="p-6 border-t bg-white dark:bg-[#111111] rounded-b-lg flex justify-end">
           <button
             onClick={onClose}
             className="px-4 py-2 text-gray-700 dark:text-slate-300 hover:bg-gray-100 dark:bg-slate-800 rounded-lg transition-colors"

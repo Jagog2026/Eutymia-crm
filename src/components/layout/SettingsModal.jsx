@@ -113,7 +113,7 @@ export default function SettingsModal({ isOpen, onClose, onUpdate }) {
 
   return (
     <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
-      <div className={`bg-white dark:bg-slate-900 rounded-lg w-full ${activeTab === 'users' ? 'max-w-4xl' : 'max-w-md'} transition-all duration-300`}>
+      <div className={`bg-white dark:bg-[#111111] rounded-lg w-full ${activeTab === 'users' ? 'max-w-4xl' : 'max-w-md'} transition-all duration-300`}>
         <div className="flex justify-between items-center p-6 border-b">
           <h2 className="text-xl font-semibold text-gray-800 dark:text-slate-200">Configuración</h2>
           <button onClick={onClose} className="text-gray-500 dark:text-slate-500 hover:text-gray-700 dark:text-slate-300">
@@ -167,7 +167,7 @@ export default function SettingsModal({ isOpen, onClose, onUpdate }) {
                           <span className="text-gray-400 text-xs text-center px-2">Sin logo</span>
                         )}
                       </div>
-                      <label className="flex items-center gap-2 px-4 py-2 bg-white dark:bg-slate-900 border border-gray-300 dark:border-slate-600 rounded-lg cursor-pointer hover:bg-gray-50 dark:bg-slate-800/50 transition-colors">
+                      <label className="flex items-center gap-2 px-4 py-2 bg-white dark:bg-[#111111] border border-gray-300 dark:border-slate-600 rounded-lg cursor-pointer hover:bg-gray-50 dark:bg-[#1a1a1a] transition-colors">
                         <Upload size={18} className="text-gray-600 dark:text-slate-400" />
                         <span className="text-sm text-gray-700 dark:text-slate-300">
                           {uploading ? 'Subiendo...' : 'Subir Logo'}
@@ -204,7 +204,7 @@ export default function SettingsModal({ isOpen, onClose, onUpdate }) {
         </div>
 
         {activeTab === 'general' && (
-          <div className="p-6 border-t bg-gray-50 dark:bg-slate-800/50 flex justify-end gap-3 rounded-b-lg">
+          <div className="p-6 border-t bg-gray-50 dark:bg-[#1a1a1a] flex justify-end gap-3 rounded-b-lg">
             <button
               onClick={onClose}
               className="px-4 py-2 text-gray-700 dark:text-slate-300 hover:bg-gray-100 dark:bg-slate-800 rounded-lg transition-colors"

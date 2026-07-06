@@ -121,8 +121,8 @@ export default function Login() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-50 dark:bg-slate-800/50 py-12 px-4 sm:px-6 lg:px-8">
-      <div className="relative max-w-md w-full space-y-8 rounded-xl bg-white dark:bg-slate-900 p-8 shadow-lg">
+    <div className="min-h-screen flex items-center justify-center bg-gray-50 dark:bg-[#0d0d0d] py-12 px-4 sm:px-6 lg:px-8">
+      <div className="relative max-w-md w-full space-y-8 rounded-xl bg-white dark:bg-[#111111] p-8 shadow-lg">
         <div>
           <h2 className="mt-6 text-center text-3xl font-extrabold text-gray-900 dark:text-slate-50">
             {isForgotPassword ? 'Recuperar contraseña' : 'Iniciar sesión'}
@@ -143,7 +143,7 @@ export default function Login() {
               <input
                 type="email"
                 required
-                className="appearance-none rounded-lg relative block w-full pl-10 px-3 py-2 border border-gray-300 dark:border-slate-600 bg-white dark:bg-slate-900 placeholder-gray-500 text-gray-900 dark:text-slate-50 focus:z-10 focus:border-indigo-500 focus:outline-none focus:ring-indigo-500 sm:text-sm"
+                className="appearance-none rounded-lg relative block w-full pl-10 px-3 py-2 border border-gray-300 dark:border-slate-600 bg-white dark:bg-[#111111] placeholder-gray-500 text-gray-900 dark:text-slate-50 focus:z-10 focus:border-indigo-500 focus:outline-none focus:ring-indigo-500 sm:text-sm"
                 placeholder="Correo electrónico"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
@@ -158,7 +158,7 @@ export default function Login() {
                 <input
                   type={showPassword ? "text" : "password"}
                   required
-                  className="appearance-none rounded-lg relative block w-full pl-10 pr-10 px-3 py-2 border border-gray-300 dark:border-slate-600 bg-white dark:bg-slate-900 placeholder-gray-500 text-gray-900 dark:text-slate-50 focus:z-10 focus:border-indigo-500 focus:outline-none focus:ring-indigo-500 sm:text-sm"
+                  className="appearance-none rounded-lg relative block w-full pl-10 pr-10 px-3 py-2 border border-gray-300 dark:border-slate-600 bg-white dark:bg-[#111111] placeholder-gray-500 text-gray-900 dark:text-slate-50 focus:z-10 focus:border-indigo-500 focus:outline-none focus:ring-indigo-500 sm:text-sm"
                   placeholder="Contraseña"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}

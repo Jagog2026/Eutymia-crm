@@ -114,9 +114,9 @@ export default function UserManagement() {
         </div>
       )}
 
-      <div className="bg-white dark:bg-slate-900 border rounded-lg overflow-hidden">
+      <div className="bg-white dark:bg-[#111111] border rounded-lg overflow-hidden">
         <table className="min-w-full divide-y divide-gray-200">
-          <thead className="bg-gray-50 dark:bg-slate-800/50">
+          <thead className="bg-gray-50 dark:bg-[#1a1a1a]">
             <tr>
               <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-slate-500 uppercase tracking-wider">Usuario</th>
               <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-slate-500 uppercase tracking-wider">Rol</th>
@@ -124,7 +124,7 @@ export default function UserManagement() {
               <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 dark:text-slate-500 uppercase tracking-wider">Acciones</th>
             </tr>
           </thead>
-          <tbody className="bg-white dark:bg-slate-900 divide-y divide-gray-200">
+          <tbody className="bg-white dark:bg-[#111111] divide-y divide-gray-200">
             {filteredUsers.map((user) => (
               <tr key={user.id}>
                 <td className="px-6 py-4 whitespace-nowrap">

@@ -311,7 +311,7 @@ export default function Reports({ reportsRefreshKey }) {
   };
 
   const StatCard = ({ title, value, icon: Icon, color = "teal" }) => (
-    <div className={`bg-white dark:bg-slate-900 p-6 rounded-lg shadow-sm border border-${color}-100 relative group hover:shadow-md transition-shadow`}>
+    <div className={`bg-white dark:bg-[#111111] p-6 rounded-lg shadow-sm border border-${color}-100 relative group hover:shadow-md transition-shadow`}>
       <div className="flex items-center justify-between mb-4">
         <div className={`p-3 rounded-full bg-${color}-50 text-${color}-600`}>
           <Icon className="w-6 h-6" />
@@ -350,7 +350,7 @@ export default function Reports({ reportsRefreshKey }) {
             onClick={() => setActiveTab('financial')}
             className={`px-4 py-2 text-sm font-medium rounded-md transition-colors ${
               activeTab === 'financial' 
-                ? 'bg-white dark:bg-slate-900 text-teal-700 shadow-sm' 
+                ? 'bg-white dark:bg-[#111111] text-teal-700 shadow-sm' 
                 : 'text-gray-500 dark:text-slate-500 hover:text-gray-700 dark:text-slate-300'
             }`}
           >
@@ -360,7 +360,7 @@ export default function Reports({ reportsRefreshKey }) {
             onClick={() => setActiveTab('payments')}
             className={`px-4 py-2 text-sm font-medium rounded-md transition-colors ${
               activeTab === 'payments' 
-                ? 'bg-white dark:bg-slate-900 text-teal-700 shadow-sm' 
+                ? 'bg-white dark:bg-[#111111] text-teal-700 shadow-sm' 
                 : 'text-gray-500 dark:text-slate-500 hover:text-gray-700 dark:text-slate-300'
             }`}
           >
@@ -392,14 +392,14 @@ export default function Reports({ reportsRefreshKey }) {
               <div className="relative">
                 <button
                   onClick={() => setShowPeriodSelector(!showPeriodSelector)}
-                  className="flex items-center gap-2 bg-white dark:bg-slate-900 border border-gray-300 dark:border-slate-600 text-gray-700 dark:text-slate-300 px-4 py-2 rounded-md hover:bg-gray-50 dark:bg-slate-800/50 transition-colors text-sm"
+                  className="flex items-center gap-2 bg-white dark:bg-[#111111] border border-gray-300 dark:border-slate-600 text-gray-700 dark:text-slate-300 px-4 py-2 rounded-md hover:bg-gray-50 dark:hover:bg-[#1a1a1a] transition-colors text-sm"
                 >
                   <Search size={16} />
                   Buscar Período
                 </button>
 
                 {showPeriodSelector && (
-                  <div className="absolute top-full left-0 mt-2 bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-700 rounded-lg shadow-lg p-4 z-10 min-w-[280px]">
+                  <div className="absolute top-full left-0 mt-2 bg-white dark:bg-[#111111] border border-gray-200 dark:border-slate-700 rounded-lg shadow-lg p-4 z-10 min-w-[280px]">
                     <div className="space-y-3">
                       <div>
                         <label className="block text-xs font-medium text-gray-700 dark:text-slate-300 mb-1">Mes</label>
@@ -442,7 +442,7 @@ export default function Reports({ reportsRefreshKey }) {
                         <select
                           value={selectedPeriod}
                           onChange={(e) => setSelectedPeriod(e.target.value)}
-                          className="w-full px-3 py-2 border border-gray-300 dark:border-slate-600 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 bg-white dark:bg-slate-900"
+                          className="w-full px-3 py-2 border border-gray-300 dark:border-slate-600 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 bg-white dark:bg-[#111111]"
                         >
                           <option value="full">Mes Completo</option>
                           <option value="first_half">1ra Quincena (1-15)</option>
@@ -498,7 +498,7 @@ export default function Reports({ reportsRefreshKey }) {
 
       {/* Red Numbers Report */}
       {redNumbers.length > 0 && (
-        <div className="bg-white dark:bg-slate-900 rounded-lg shadow-sm border border-red-100 overflow-hidden">
+        <div className="bg-white dark:bg-[#111111] rounded-lg shadow-sm border border-red-100 overflow-hidden">
           <div className="p-4 bg-red-50 border-b border-red-100 flex justify-between items-center">
             <h3 className="font-bold text-red-800 flex items-center gap-2">
               <AlertCircle size={20} />
@@ -566,7 +566,7 @@ export default function Reports({ reportsRefreshKey }) {
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
         {/* Therapist Performance */}
-        <div className="bg-white dark:bg-slate-900 rounded-lg shadow-sm border border-teal-100 overflow-hidden">
+        <div className="bg-white dark:bg-[#111111] rounded-lg shadow-sm border border-teal-100 overflow-hidden">
           <div className="p-4 bg-teal-50 border-b border-teal-100 flex justify-between items-center">
             <h3 className="font-bold text-teal-800 flex items-center gap-2">
               <Users size={20} />
@@ -606,7 +606,7 @@ export default function Reports({ reportsRefreshKey }) {
         </div>
 
         {/* Income by Service */}
-        <div className="bg-white dark:bg-slate-900 rounded-lg shadow-sm border border-teal-100 overflow-hidden">
+        <div className="bg-white dark:bg-[#111111] rounded-lg shadow-sm border border-teal-100 overflow-hidden">
           <div className="p-4 bg-teal-50 border-b border-teal-100 flex justify-between items-center">
             <h3 className="font-bold text-teal-800 flex items-center gap-2">
               <PieChart size={20} />

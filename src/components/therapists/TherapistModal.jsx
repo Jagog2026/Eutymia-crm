@@ -155,7 +155,7 @@ export default function TherapistModal({ isOpen, onClose, therapist, onSave, onD
 
   return (
     <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-      <div className="bg-white dark:bg-slate-900 rounded-xl shadow-xl w-full max-w-2xl max-h-[90vh] overflow-hidden flex flex-col">
+      <div className="bg-white dark:bg-[#111111] rounded-xl shadow-xl w-full max-w-2xl max-h-[90vh] overflow-hidden flex flex-col">
         <div className="flex justify-between items-center p-6 border-b">
           <h2 className="text-xl font-bold text-gray-800 dark:text-slate-200">
             {therapist ? 'Editar Terapeuta' : 'Nuevo Terapeuta'}
@@ -165,10 +165,10 @@ export default function TherapistModal({ isOpen, onClose, therapist, onSave, onD
           </button>
         </div>
 
-        <div className="flex border-b bg-gray-50 dark:bg-slate-800/50">
+        <div className="flex border-b bg-gray-50 dark:bg-[#1a1a1a]">
           <button
             onClick={() => setActiveTab('general')}
-            className={`flex-1 py-3 px-4 text-sm font-medium ${activeTab === 'general' ? 'border-b-2 border-teal-500 text-teal-600 bg-white dark:bg-slate-900' : 'text-gray-500 dark:text-slate-500 hover:text-gray-700 dark:text-slate-300'}`}
+            className={`flex-1 py-3 px-4 text-sm font-medium ${activeTab === 'general' ? 'border-b-2 border-teal-500 text-teal-600 bg-white dark:bg-[#111111]' : 'text-gray-500 dark:text-slate-500 hover:text-gray-700 dark:text-slate-300'}`}
           >
             <div className="flex items-center justify-center gap-2">
               <User size={16} /> Datos Básicos
@@ -176,7 +176,7 @@ export default function TherapistModal({ isOpen, onClose, therapist, onSave, onD
           </button>
           <button
             onClick={() => setActiveTab('schedule')}
-            className={`flex-1 py-3 px-4 text-sm font-medium ${activeTab === 'schedule' ? 'border-b-2 border-teal-500 text-teal-600 bg-white dark:bg-slate-900' : 'text-gray-500 dark:text-slate-500 hover:text-gray-700 dark:text-slate-300'}`}
+            className={`flex-1 py-3 px-4 text-sm font-medium ${activeTab === 'schedule' ? 'border-b-2 border-teal-500 text-teal-600 bg-white dark:bg-[#111111]' : 'text-gray-500 dark:text-slate-500 hover:text-gray-700 dark:text-slate-300'}`}
           >
             <div className="flex items-center justify-center gap-2">
               <Clock size={16} /> Horarios
@@ -184,7 +184,7 @@ export default function TherapistModal({ isOpen, onClose, therapist, onSave, onD
           </button>
           <button
             onClick={() => setActiveTab('services')}
-            className={`flex-1 py-3 px-4 text-sm font-medium ${activeTab === 'services' ? 'border-b-2 border-teal-500 text-teal-600 bg-white dark:bg-slate-900' : 'text-gray-500 dark:text-slate-500 hover:text-gray-700 dark:text-slate-300'}`}
+            className={`flex-1 py-3 px-4 text-sm font-medium ${activeTab === 'services' ? 'border-b-2 border-teal-500 text-teal-600 bg-white dark:bg-[#111111]' : 'text-gray-500 dark:text-slate-500 hover:text-gray-700 dark:text-slate-300'}`}
           >
             <div className="flex items-center justify-center gap-2">
               <CheckSquare size={16} /> Servicios
@@ -282,7 +282,7 @@ export default function TherapistModal({ isOpen, onClose, therapist, onSave, onD
           {activeTab === 'schedule' && (
             <div className="space-y-4">
               {DAYS.map((day) => (
-                <div key={day.key} className="flex items-center gap-4 p-3 bg-gray-50 dark:bg-slate-800/50 rounded-lg">
+                <div key={day.key} className="flex items-center gap-4 p-3 bg-gray-50 dark:bg-[#1a1a1a] rounded-lg">
                   <div className="w-32 flex items-center gap-2">
                     <input
                       type="checkbox"
@@ -320,7 +320,7 @@ export default function TherapistModal({ isOpen, onClose, therapist, onSave, onD
           {activeTab === 'services' && (
             <div className="space-y-3">
               {SERVICES_LIST.map((service) => (
-                <div key={service} className="flex items-center justify-between p-3 border rounded-lg hover:bg-gray-50 dark:bg-slate-800/50 transition-colors">
+                <div key={service} className="flex items-center justify-between p-3 border rounded-lg hover:bg-gray-50 dark:bg-[#1a1a1a] transition-colors">
                   <label className="flex items-center gap-3 cursor-pointer flex-1">
                     <input
                       type="checkbox"
@@ -349,7 +349,7 @@ export default function TherapistModal({ isOpen, onClose, therapist, onSave, onD
           )}
         </div>
 
-        <div className="p-6 border-t bg-gray-50 dark:bg-slate-800/50 flex justify-between items-center">
+        <div className="p-6 border-t bg-gray-50 dark:bg-[#1a1a1a] flex justify-between items-center">
           {therapist && onDelete ? (
             <button
               onClick={() => {

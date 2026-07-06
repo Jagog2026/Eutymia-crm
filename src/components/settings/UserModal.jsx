@@ -166,7 +166,7 @@ export default function UserModal({ user, onClose, onSave }) {
 
   return (
     <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
-      <div className="bg-white dark:bg-slate-900 rounded-lg shadow-xl w-full max-w-md">
+      <div className="bg-white dark:bg-[#111111] rounded-lg shadow-xl w-full max-w-md">
         <div className="flex justify-between items-center p-6 border-b">
           <h3 className="text-lg font-medium text-gray-900 dark:text-slate-50">
             {user ? 'Editar Usuario' : 'Nuevo Usuario'}
@@ -180,7 +180,7 @@ export default function UserModal({ user, onClose, onSave }) {
           {error && (
             <div className="bg-yellow-50 border border-yellow-200 text-yellow-800 p-4 rounded text-sm">
               <p className="font-bold mb-2">📋 Instrucciones para crear el usuario:</p>
-              <pre className="whitespace-pre-wrap text-xs bg-white dark:bg-slate-900 p-2 rounded border mt-2 overflow-x-auto">
+              <pre className="whitespace-pre-wrap text-xs bg-white dark:bg-[#111111] p-2 rounded border mt-2 overflow-x-auto">
                 {error}
               </pre>
               <button
@@ -277,7 +277,7 @@ export default function UserModal({ user, onClose, onSave }) {
                   className={`flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
                     therapistMode === 'existing'
                       ? 'bg-blue-600 text-white shadow-sm'
-                      : 'bg-white dark:bg-slate-900 text-blue-700 border border-blue-300 hover:bg-blue-100'
+                      : 'bg-white dark:bg-[#111111] text-blue-700 border border-blue-300 hover:bg-blue-100'
                   }`}
                 >
                   <Users size={16} /> Existente
@@ -288,7 +288,7 @@ export default function UserModal({ user, onClose, onSave }) {
                   className={`flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
                     therapistMode === 'new'
                       ? 'bg-blue-600 text-white shadow-sm'
-                      : 'bg-white dark:bg-slate-900 text-blue-700 border border-blue-300 hover:bg-blue-100'
+                      : 'bg-white dark:bg-[#111111] text-blue-700 border border-blue-300 hover:bg-blue-100'
                   }`}
                 >
                   <UserPlus size={16} /> Crear Nuevo
@@ -318,7 +318,7 @@ export default function UserModal({ user, onClose, onSave }) {
                   )}
                 </>
               ) : (
-                <div className="space-y-3 bg-white dark:bg-slate-900 rounded-lg p-3 border border-blue-200">
+                <div className="space-y-3 bg-white dark:bg-[#111111] rounded-lg p-3 border border-blue-200">
                   <div>
                     <label className="block text-xs font-medium text-gray-600 dark:text-slate-400 mb-1">Nombre del Terapeuta *</label>
                     <input
@@ -395,7 +395,7 @@ export default function UserModal({ user, onClose, onSave }) {
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 text-sm font-medium text-gray-700 dark:text-slate-300 bg-white dark:bg-slate-900 border border-gray-300 dark:border-slate-600 rounded-lg hover:bg-gray-50 dark:bg-slate-800/50"
+              className="px-4 py-2 text-sm font-medium text-gray-700 dark:text-slate-300 bg-white dark:bg-[#111111] border border-gray-300 dark:border-slate-600 rounded-lg hover:bg-gray-50 dark:bg-[#1a1a1a]"
             >
               Cancelar
             </button>

@@ -175,7 +175,7 @@ export default function LeadTasksModal({ isOpen, onClose, lead }) {
 
   return (
     <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
-      <div className="bg-white dark:bg-slate-900 rounded-lg shadow-xl w-full max-w-2xl max-h-[90vh] flex flex-col">
+      <div className="bg-white dark:bg-[#111111] rounded-lg shadow-xl w-full max-w-2xl max-h-[90vh] flex flex-col">
         <div className="flex justify-between items-center p-4 border-b">
           <div>
             <h2 className="text-xl font-bold text-gray-800 dark:text-slate-200">Tareas y Recordatorios</h2>
@@ -186,7 +186,7 @@ export default function LeadTasksModal({ isOpen, onClose, lead }) {
           </button>
         </div>
 
-        <div className="p-4 border-b bg-gray-50 dark:bg-slate-800/50">
+        <div className="p-4 border-b bg-gray-50 dark:bg-[#1a1a1a]">
           <div className="flex justify-end mb-4">
             <button
               onClick={() => applyAutomation('follow_up')}
@@ -207,7 +207,7 @@ export default function LeadTasksModal({ isOpen, onClose, lead }) {
                 required
               />
               <select
-                className="p-2 border rounded-lg bg-white dark:bg-slate-900"
+                className="p-2 border rounded-lg bg-white dark:bg-[#111111]"
                 value={newTask.type}
                 onChange={e => setNewTask({...newTask, type: e.target.value})}
               >
@@ -227,7 +227,7 @@ export default function LeadTasksModal({ isOpen, onClose, lead }) {
             <div className="flex gap-3">
               <input
                 type="datetime-local"
-                className="p-2 border rounded-lg bg-white dark:bg-slate-900"
+                className="p-2 border rounded-lg bg-white dark:bg-[#111111]"
                 value={newTask.due_date}
                 onChange={e => setNewTask({...newTask, due_date: e.target.value})}
               />
@@ -257,7 +257,7 @@ export default function LeadTasksModal({ isOpen, onClose, lead }) {
             tasks.map(task => (
               <div 
                 key={task.id} 
-                className={`flex items-start gap-3 p-3 rounded-lg border ${task.status === 'completed' ? 'bg-gray-50 dark:bg-slate-800/50 opacity-75' : 'bg-white dark:bg-slate-900 hover:shadow-sm'}`}
+                className={`flex items-start gap-3 p-3 rounded-lg border ${task.status === 'completed' ? 'bg-gray-50 dark:bg-[#1a1a1a] opacity-75' : 'bg-white dark:bg-[#111111] hover:shadow-sm'}`}
               >
                 <button 
                   onClick={() => toggleTaskStatus(task)}

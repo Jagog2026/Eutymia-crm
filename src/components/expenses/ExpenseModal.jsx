@@ -78,8 +78,8 @@ export default function ExpenseModal({ isOpen, onClose, onSave, expense = null }
 
   return (
     <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
-      <div className="bg-white dark:bg-slate-900 rounded-xl shadow-xl w-full max-w-md overflow-hidden">
-        <div className="px-6 py-4 border-b flex justify-between items-center bg-gray-50 dark:bg-slate-800/50">
+      <div className="bg-white dark:bg-[#111111] rounded-xl shadow-xl w-full max-w-md overflow-hidden">
+        <div className="px-6 py-4 border-b flex justify-between items-center bg-gray-50 dark:bg-[#1a1a1a]">
           <h2 className="text-lg font-semibold text-gray-800 dark:text-slate-200">
             {expense ? 'Editar Gasto' : 'Nuevo Gasto'}
           </h2>
@@ -144,7 +144,7 @@ export default function ExpenseModal({ isOpen, onClose, onSave, expense = null }
                 className={`py-2 px-4 rounded-lg border text-sm font-medium transition-colors ${
                   formData.type === 'fixed'
                     ? 'bg-blue-50 border-blue-200 text-blue-700'
-                    : 'bg-white dark:bg-slate-900 border-gray-200 dark:border-slate-700 text-gray-600 dark:text-slate-400 hover:bg-gray-50 dark:bg-slate-800/50'
+                    : 'bg-white dark:bg-[#111111] border-gray-200 dark:border-slate-700 text-gray-600 dark:text-slate-400 hover:bg-gray-50 dark:bg-[#1a1a1a]'
                 }`}
               >
                 Gasto Fijo
@@ -155,7 +155,7 @@ export default function ExpenseModal({ isOpen, onClose, onSave, expense = null }
                 className={`py-2 px-4 rounded-lg border text-sm font-medium transition-colors ${
                   formData.type === 'variable'
                     ? 'bg-purple-50 border-purple-200 text-purple-700'
-                    : 'bg-white dark:bg-slate-900 border-gray-200 dark:border-slate-700 text-gray-600 dark:text-slate-400 hover:bg-gray-50 dark:bg-slate-800/50'
+                    : 'bg-white dark:bg-[#111111] border-gray-200 dark:border-slate-700 text-gray-600 dark:text-slate-400 hover:bg-gray-50 dark:bg-[#1a1a1a]'
                 }`}
               >
                 Gasto Variable

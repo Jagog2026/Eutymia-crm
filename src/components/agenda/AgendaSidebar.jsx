@@ -52,7 +52,7 @@ export default function AgendaSidebar({
   };
 
   return (
-    <div className="w-64 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex-shrink-0 flex flex-col h-full hidden md:flex">
+    <div className="w-64 bg-white dark:bg-[#111111] border-r border-slate-200 dark:border-[#222222] flex-shrink-0 flex flex-col h-full hidden md:flex">
       {/* Mini Calendar */}
       <div className="p-4 border-b border-slate-200 dark:border-slate-800">
         <div className="flex items-center justify-between mb-3">
@@ -143,7 +143,7 @@ export default function AgendaSidebar({
                 </div>
 
                 {/* Therapist list */}
-                <div className="divide-y divide-slate-100 dark:divide-slate-700/50 max-h-64 overflow-y-auto border-t border-slate-100 dark:border-slate-700/50">
+                <div className="divide-y divide-slate-100 dark:divide-[#2e2e2e]/50 max-h-64 overflow-y-auto border-t border-slate-100 dark:border-slate-700/50">
                   {therapists.map(therapist => {
                     const checked = selectedTherapists.includes(therapist.id);
                     const color = therapist.color || '#6366f1';

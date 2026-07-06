@@ -297,7 +297,7 @@ export default function ImportLeadsModal({ isOpen, onClose, onSuccess }) {
 
   return (
     <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
-      <div className="bg-white dark:bg-slate-900 rounded-xl shadow-xl w-full max-w-2xl max-h-[90vh] overflow-y-auto">
+      <div className="bg-white dark:bg-[#111111] rounded-xl shadow-xl w-full max-w-2xl max-h-[90vh] overflow-y-auto">
         <div className="flex items-center justify-between p-6 border-b border-gray-100 dark:border-slate-800">
           <h2 className="text-xl font-bold text-gray-900 dark:text-slate-50 flex items-center gap-2">
             <Upload className="w-6 h-6 text-teal-600" />
@@ -347,7 +347,7 @@ export default function ImportLeadsModal({ isOpen, onClose, onSuccess }) {
             </div>
           ) : (
             <div className="space-y-4">
-              <div className="flex items-center justify-between bg-gray-50 dark:bg-slate-800/50 p-3 rounded-lg">
+              <div className="flex items-center justify-between bg-gray-50 dark:bg-[#1a1a1a] p-3 rounded-lg">
                 <div className="flex items-center gap-3">
                   <FileSpreadsheet className="w-8 h-8 text-green-600" />
                   <div>
@@ -368,7 +368,7 @@ export default function ImportLeadsModal({ isOpen, onClose, onSuccess }) {
                   <h3 className="font-medium text-gray-900 dark:text-slate-50 mb-2">Vista previa ({previewData.length} registros)</h3>
                   <div className="border rounded-lg overflow-hidden overflow-x-auto">
                     <table className="w-full text-sm text-left">
-                      <thead className="bg-gray-50 dark:bg-slate-800/50 text-gray-500 dark:text-slate-500">
+                      <thead className="bg-gray-50 dark:bg-[#1a1a1a] text-gray-500 dark:text-slate-500">
                         <tr>
                           <th className="px-4 py-2">Nombre</th>
                           <th className="px-4 py-2">Email</th>
@@ -390,7 +390,7 @@ export default function ImportLeadsModal({ isOpen, onClose, onSuccess }) {
                       </tbody>
                     </table>
                     {previewData.length > 5 && (
-                      <div className="px-4 py-2 bg-gray-50 dark:bg-slate-800/50 text-xs text-gray-500 dark:text-slate-500 text-center border-t">
+                      <div className="px-4 py-2 bg-gray-50 dark:bg-[#1a1a1a] text-xs text-gray-500 dark:text-slate-500 text-center border-t">
                         ... y {previewData.length - 5} más
                       </div>
                     )}

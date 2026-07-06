@@ -19,14 +19,14 @@ export default function AgendaGrid({
 
   const statusConfig = {
     blocked:    { label: 'Bloqueado',  dot: 'bg-slate-400',   card: 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 ring-slate-200/50 dark:ring-slate-700/50',  badge: 'bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-600' },
-    pendiente:  { label: 'Pendiente',  dot: 'bg-slate-400',   card: 'bg-slate-50 dark:bg-slate-800/50 border-slate-200 dark:border-slate-700 ring-slate-200/50 dark:ring-slate-700/50', badge: 'bg-slate-100 dark:bg-slate-700/50 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-700' },
+    pendiente:  { label: 'Pendiente',  dot: 'bg-slate-400',   card: 'bg-slate-50 dark:bg-[#1a1a1a] border-slate-200 dark:border-[#2a2a2a] ring-slate-200/50 dark:ring-[#2a2a2a]/50', badge: 'bg-slate-100 dark:bg-[#222222] text-slate-600 dark:text-slate-400 border-slate-200 dark:border-[#333333]' },
     reservado:  { label: 'Reservado',  dot: 'bg-blue-600',    card: 'bg-blue-50 dark:bg-blue-900/30 border-blue-200 dark:border-blue-800 ring-blue-200/50 dark:ring-blue-900/50',   badge: 'bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300 border-blue-200 dark:border-blue-800' },
     confirmada: { label: 'Confirmada', dot: 'bg-amber-500',   card: 'bg-amber-50 dark:bg-amber-900/30 border-amber-200 dark:border-amber-800 ring-amber-200/50 dark:ring-amber-900/50',  badge: 'bg-amber-100 dark:bg-amber-900/50 text-amber-700 dark:text-amber-300 border-amber-200 dark:border-amber-800' },
     asiste:     { label: 'Asiste',     dot: 'bg-cyan-500',    card: 'bg-cyan-50 dark:bg-cyan-900/30 border-cyan-200 dark:border-cyan-800 ring-cyan-200/50 dark:ring-cyan-900/50',   badge: 'bg-cyan-100 dark:bg-cyan-900/50 text-cyan-700 dark:text-cyan-300 border-cyan-200 dark:border-cyan-800' },
     no_asistio: { label: 'No asistió', dot: 'bg-orange-500',  card: 'bg-orange-50 dark:bg-orange-900/30 border-orange-200 dark:border-orange-800 ring-orange-200/50 dark:ring-orange-900/50', badge: 'bg-orange-100 dark:bg-orange-900/50 text-orange-700 dark:text-orange-300 border-orange-200 dark:border-orange-800' },
     cancelado:  { label: 'Cancelado',  dot: 'bg-purple-600',  card: 'bg-purple-50 dark:bg-purple-900/30 border-purple-200 dark:border-purple-800 ring-purple-200/50 dark:ring-purple-900/50', badge: 'bg-purple-100 dark:bg-purple-900/50 text-purple-700 dark:text-purple-300 border-purple-200 dark:border-purple-800' },
     pagado:     { label: 'Pagado',     dot: 'bg-emerald-500', card: 'bg-emerald-50 dark:bg-emerald-900/30 border-emerald-200 dark:border-emerald-800 ring-emerald-200/50 dark:ring-emerald-900/50', badge: 'bg-emerald-100 dark:bg-emerald-900/50 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800' },
-    default:    { label: 'Pendiente',  dot: 'bg-slate-400',   card: 'bg-slate-50 dark:bg-slate-800/50 border-slate-200 dark:border-slate-700 ring-slate-200/50 dark:ring-slate-700/50', badge: 'bg-slate-100 dark:bg-slate-700/50 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-700' },
+    default:    { label: 'Pendiente',  dot: 'bg-slate-400',   card: 'bg-slate-50 dark:bg-[#1a1a1a] border-slate-200 dark:border-[#2a2a2a] ring-slate-200/50 dark:ring-[#2a2a2a]/50', badge: 'bg-slate-100 dark:bg-[#222222] text-slate-600 dark:text-slate-400 border-slate-200 dark:border-[#333333]' },
   };
 
   const activeTherapists = therapists.filter(t => selectedTherapists.includes(t.id));
@@ -166,16 +166,16 @@ export default function AgendaGrid({
     };
 
     return (
-      <div className="flex flex-col h-full overflow-hidden bg-gradient-to-b from-slate-50/80 dark:from-slate-900 to-white dark:to-slate-900">
+      <div className="flex flex-col h-full overflow-hidden bg-white dark:bg-[#111111]">
         <div ref={scrollContainerRef} className="flex-1 overflow-auto relative">
 
           {/* ── Therapist Header ── */}
           <div
-            className="grid border-b border-slate-200 dark:border-slate-800 sticky top-0 z-30 bg-white dark:bg-slate-900/95 backdrop-blur supports-[backdrop-filter]:bg-white dark:bg-slate-900/80"
+            className="grid border-b border-slate-200 dark:border-slate-800 sticky top-0 z-30 bg-white dark:bg-[#111111] backdrop-blur supports-[backdrop-filter]:bg-white dark:bg-[#111111]"
             style={{ minWidth: `${minGridWidth}px`, ...gridColumns }}
           >
             {/* Time-column corner */}
-            <div className="border-r border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 sticky left-0 z-30" />
+            <div className="border-r border-slate-100 dark:border-slate-800 bg-white dark:bg-[#111111] sticky left-0 z-30" />
 
             {activeTherapists.map(therapist => {
               const color = therapist.color || '#6366f1';
@@ -236,7 +236,7 @@ export default function AgendaGrid({
                 >
                   {/* Time gutter */}
                   <div className={`border-r border-slate-100 dark:border-slate-800 flex flex-col items-center pt-1 sticky left-0 z-10
-                    ${isEven ? 'bg-white dark:bg-slate-900' : 'bg-slate-50/60 dark:bg-slate-800/40'}`}>
+                    ${isEven ? 'bg-white dark:bg-[#111111]' : 'bg-slate-50/60 dark:bg-[#161616]'}`}>
                     <span className="text-[13px] font-semibold text-slate-700 dark:text-slate-300 leading-none tabular-nums">{display}</span>
                     <span className="text-[9px] text-slate-400 dark:text-slate-500 font-medium leading-none mt-0.5">{suffix}</span>
                   </div>
@@ -257,7 +257,7 @@ export default function AgendaGrid({
                       <div
                         key={`${therapist.id}-${hour}`}
                         className={`border-r border-slate-100 dark:border-slate-800 relative group/cell transition-colors
-                          ${isEven ? 'bg-white dark:bg-slate-900' : 'bg-slate-50/40 dark:bg-slate-800/20'}
+                          ${isEven ? 'bg-white dark:bg-[#111111]' : 'bg-slate-50/40 dark:bg-[#141414]'}
                           hover:bg-indigo-50/40`}
                         onClick={(e) => onTimeClick(e, `${String(hour).padStart(2, '0')}:00`, therapist.id, date)}
                         onDragOver={(e) => e.preventDefault()}
@@ -392,17 +392,17 @@ export default function AgendaGrid({
     };
 
     return (
-      <div className="flex flex-col h-full overflow-hidden bg-gradient-to-b from-slate-50/80 dark:from-slate-900 to-white dark:to-slate-900">
+      <div className="flex flex-col h-full overflow-hidden bg-white dark:bg-[#111111]">
         <div ref={scrollContainerRef} className="flex-1 overflow-auto relative">
 
           {/* ── Day Header ── */}
-          <div className="flex border-b border-slate-200 dark:border-slate-800 sticky top-0 z-30 bg-white dark:bg-slate-900/95 backdrop-blur min-w-max">
-            <div className="flex-shrink-0 border-r border-slate-100 dark:border-slate-800 sticky left-0 z-30 bg-white dark:bg-slate-900/95" style={{ width: timeColumnWidth }} />
+          <div className="flex border-b border-slate-200 dark:border-slate-800 sticky top-0 z-30 bg-white dark:bg-[#111111] backdrop-blur min-w-max">
+            <div className="flex-shrink-0 border-r border-slate-100 dark:border-slate-800 sticky left-0 z-30 bg-white dark:bg-[#111111]" style={{ width: timeColumnWidth }} />
             {weekDays.map(d => {
               const today = isToday(d);
               return (
                 <div key={d.toISOString()}
-                  className={`flex-1 py-2.5 px-2 border-r border-slate-100 dark:border-slate-800 text-center ${today ? 'bg-indigo-50/60 dark:bg-indigo-900/20' : ''}`}
+                  className={`flex-1 py-2.5 px-2 border-r border-slate-100 dark:border-slate-800 text-center ${today ? 'bg-indigo-50/60 dark:bg-[#1a1a1a]' : ''}`}
                   style={{ minWidth: weekColumnMinWidth }}
                 >
                   <div className="text-[10px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-1">
@@ -426,7 +426,7 @@ export default function AgendaGrid({
                 const isEven = idx % 2 === 0;
                 return (
                   <div key={hour}
-                    className={`flex flex-col items-center pt-1 border-r border-b border-slate-100 dark:border-slate-800 ${isEven ? 'bg-white dark:bg-slate-900' : 'bg-slate-50/60 dark:bg-slate-800/40'}`}
+                    className={`flex flex-col items-center pt-1 border-r border-b border-slate-100 dark:border-slate-800 ${isEven ? 'bg-white dark:bg-[#111111]' : 'bg-slate-50/60 dark:bg-[#161616]'}`}
                     style={{ height: hourHeight }}
                   >
                     <span className="text-[13px] font-semibold text-slate-700 dark:text-slate-300 leading-none tabular-nums">{display}</span>
@@ -460,8 +460,8 @@ export default function AgendaGrid({
                       return (
                         <div key={hour}
                           className={`absolute left-0 right-0 border-b border-slate-100 dark:border-slate-800 group/cell cursor-pointer transition-colors
-                            ${today ? 'bg-indigo-50/20 dark:bg-indigo-900/10' : isEven ? 'bg-white dark:bg-slate-900' : 'bg-slate-50/40 dark:bg-slate-800/20'}
-                            hover:bg-indigo-50/50 dark:hover:bg-indigo-900/20`}
+                            ${today ? 'bg-indigo-50/20 dark:bg-[#161616]' : isEven ? 'bg-white dark:bg-[#111111]' : 'bg-slate-50/40 dark:bg-[#141414]'}
+                            hover:bg-indigo-50/50 dark:hover:bg-[#1e1e1e]`}
                           style={{ top: idx * hourHeight, height: hourHeight }}
                           onClick={(e) => onTimeClick(e, `${String(hour).padStart(2, '0')}:00`, selectedTherapists[0], d)}
                           onDragOver={(e) => e.preventDefault()}

@@ -9,12 +9,9 @@ import {
   BookOpen,
   Receipt,
   Database,
-  Settings,
   LogOut,
   User,
   Shield,
-  MessageCircle,
-  Menu,
   ChevronLeft,
   ChevronRight,
   Sun,
@@ -32,10 +29,9 @@ export default function Layout({ children, userRole, userEmail }) {
   const [isExpanded, setIsExpanded] = useState(true);
   const { theme, setTheme } = useTheme();
 
-  const companySettings = {
-    name: 'Eutymia',
-    logo: null,
-  };
+  const companySettings = { name: 'Eutymia' };
+  const isDark = theme === 'dark' || (theme === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  const logoSrc = isDark ? '/logo-dark.png' : '/logo-light.png';
 
   // Definir menú según rol
   const allMenuItems = [
@@ -94,38 +90,43 @@ export default function Layout({ children, userRole, userEmail }) {
   };
 
   return (
-    <div className="flex h-screen bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-slate-50 font-sans selection:bg-teal-100 dark:selection:bg-teal-900">
+    <div className="flex h-screen bg-slate-50 dark:bg-[#0d0d0d] text-slate-900 dark:text-slate-50 font-sans selection:bg-teal-100 dark:selection:bg-teal-900">
       {/* Sidebar */}
-      <div 
-        className={`relative bg-white dark:bg-slate-900 shadow-sm border-r border-slate-100 dark:border-slate-800 flex flex-col transition-all duration-300 ease-in-out z-10 ${
+      <div
+        className={`relative bg-white dark:bg-[#111111] shadow-sm border-r border-slate-100 dark:border-[#222222] flex flex-col transition-all duration-300 ease-in-out z-10 ${
           isExpanded ? 'w-64' : 'w-20'
         } shrink-0`}
       >
         <button
           onClick={() => setIsExpanded(!isExpanded)}
-          className="absolute -right-3 top-8 w-6 h-6 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-full flex items-center justify-center text-slate-500 dark:text-slate-400 hover:text-teal-600 dark:hover:text-teal-400 hover:border-teal-200 shadow-sm z-20"
+          className="absolute -right-3 top-8 w-6 h-6 bg-white dark:bg-[#1a1a1a] border border-slate-200 dark:border-[#333333] rounded-full flex items-center justify-center text-slate-500 dark:text-slate-400 hover:text-teal-600 dark:hover:text-teal-400 hover:border-teal-200 shadow-sm z-20"
         >
           {isExpanded ? <ChevronLeft size={14} strokeWidth={2.5} /> : <ChevronRight size={14} strokeWidth={2.5} />}
         </button>
 
-        <div className={`p-5 flex items-center ${isExpanded ? 'justify-start gap-3' : 'justify-center'} h-20`}>
-          <div className="w-10 h-10 flex flex-col items-center justify-center shrink-0 rounded-xl overflow-hidden shadow-teal-500/20 shadow-lg">
-            <img 
-              src="/logo.png" 
-              alt={companySettings.name} 
-              className="w-full h-full object-cover" 
+        <div className={`flex items-center justify-center h-20 ${isExpanded ? 'px-4' : 'px-3'}`}>
+          {isExpanded ? (
+            <img
+              src={logoSrc}
+              alt={companySettings.name}
+              className="h-12 w-auto object-contain"
               onError={(e) => {
-                // Fallback si la imagen no se encuentra
                 e.target.onerror = null;
-                e.target.parentNode.className = "w-10 h-10 flex flex-col items-center justify-center shrink-0 rounded-xl overflow-hidden shadow-teal-500/20 shadow-lg bg-gradient-to-br from-teal-500 to-teal-700 text-white font-bold";
-                e.target.outerHTML = companySettings.name.charAt(0);
+                e.target.outerHTML = `<span class="text-xl font-bold text-teal-600">${companySettings.name}</span>`;
               }}
             />
-          </div>
-          {isExpanded && (
-            <span className="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-teal-700 dark:from-teal-400 to-teal-900 dark:to-teal-600 tracking-tight whitespace-nowrap overflow-hidden">
-              {companySettings.name}
-            </span>
+          ) : (
+            <div className="w-11 h-11 rounded-xl overflow-hidden flex items-center justify-center">
+              <img
+                src={logoSrc}
+                alt={companySettings.name}
+                className="w-full h-full object-cover object-top"
+                onError={(e) => {
+                  e.target.onerror = null;
+                  e.target.outerHTML = `<span class="text-base font-bold text-teal-600">E</span>`;
+                }}
+              />
+            </div>
           )}
         </div>
 
@@ -140,7 +141,7 @@ export default function Layout({ children, userRole, userEmail }) {
                 className={`flex items-center ${isExpanded ? 'justify-start px-3' : 'justify-center px-0'} py-2.5 rounded-xl text-[14px] font-medium transition-all duration-200 group ${
                   isActive
                     ? 'bg-teal-50 dark:bg-teal-900/40 text-teal-700 dark:text-teal-400 shadow-sm shadow-teal-100/50 dark:shadow-none'
-                    : 'text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-slate-200'
+                    : 'text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-[#222222] hover:text-slate-900 dark:hover:text-slate-200'
                 }`}
               >
                 <item.icon 
@@ -156,30 +157,30 @@ export default function Layout({ children, userRole, userEmail }) {
           })}
         </nav>
 
-        <div className="p-3 mt-auto flex flex-col gap-1.5 border-t border-slate-100 dark:border-slate-800">
+        <div className="p-3 mt-auto flex flex-col gap-1.5 border-t border-slate-100 dark:border-[#222222]">
           
           {/* Theme Toggle */}
           <div className={`flex items-center ${isExpanded ? 'justify-between px-3' : 'justify-center px-0'} py-2 mb-1`}>
             {isExpanded && <span className="text-[13px] font-medium text-slate-500 dark:text-slate-400">Apariencia</span>}
-            <div className={`flex items-center ${isExpanded ? 'flex-row gap-1' : 'flex-col gap-1'} bg-slate-100/50 dark:bg-slate-800/50 p-1 rounded-xl border border-slate-200 dark:border-slate-700`}>
+            <div className={`flex items-center ${isExpanded ? 'flex-row gap-1' : 'flex-col gap-1'} bg-slate-100/50 dark:bg-[#1a1a1a] p-1 rounded-xl border border-slate-200 dark:border-[#333333]`}>
               <button
                 onClick={() => setTheme('light')}
                 title={!isExpanded ? "Claro" : undefined}
-                className={`p-1.5 rounded-lg transition-all ${theme === 'light' ? 'bg-white dark:bg-slate-700 text-teal-600 shadow-sm' : 'text-slate-400 hover:text-slate-600 dark:hover:text-slate-300'}`}
+                className={`p-1.5 rounded-lg transition-all ${theme === 'light' ? 'bg-white dark:bg-[#2a2a2a] text-teal-600 shadow-sm' : 'text-slate-400 hover:text-slate-600 dark:hover:text-slate-300'}`}
               >
                 <Sun size={14} strokeWidth={2.5} />
               </button>
               <button
                 onClick={() => setTheme('system')}
                 title={!isExpanded ? "Sistema" : undefined}
-                className={`p-1.5 rounded-lg transition-all ${theme === 'system' ? 'bg-white dark:bg-slate-700 text-teal-600 shadow-sm' : 'text-slate-400 hover:text-slate-600 dark:hover:text-slate-300'}`}
+                className={`p-1.5 rounded-lg transition-all ${theme === 'system' ? 'bg-white dark:bg-[#2a2a2a] text-teal-600 shadow-sm' : 'text-slate-400 hover:text-slate-600 dark:hover:text-slate-300'}`}
               >
                 <Laptop size={14} strokeWidth={2.5} />
               </button>
               <button
                 onClick={() => setTheme('dark')}
                 title={!isExpanded ? "Oscuro" : undefined}
-                className={`p-1.5 rounded-lg transition-all ${theme === 'dark' ? 'bg-white dark:bg-slate-700 text-teal-600 shadow-sm' : 'text-slate-400 hover:text-slate-600 dark:hover:text-slate-300'}`}
+                className={`p-1.5 rounded-lg transition-all ${theme === 'dark' ? 'bg-white dark:bg-[#2a2a2a] text-teal-600 shadow-sm' : 'text-slate-400 hover:text-slate-600 dark:hover:text-slate-300'}`}
               >
                 <Moon size={14} strokeWidth={2.5} />
               </button>
@@ -187,10 +188,10 @@ export default function Layout({ children, userRole, userEmail }) {
           </div>
 
           {/* User Info Button/Area */}
-          <div className={`flex items-center ${isExpanded ? 'gap-3 px-3' : 'justify-center px-0'} py-3 mb-1 rounded-xl bg-slate-50/80 dark:bg-slate-800/80 border border-slate-100 dark:border-slate-700`}>
-            <div className="relative w-8 h-8 rounded-full bg-teal-100 dark:bg-teal-900 border border-teal-200 dark:border-teal-700 flex items-center justify-center text-teal-700 dark:text-teal-400 shrink-0 shadow-sm">
+          <div className={`flex items-center ${isExpanded ? 'gap-3 px-3' : 'justify-center px-0'} py-3 mb-1 rounded-xl bg-slate-50/80 dark:bg-[#1a1a1a] border border-slate-100 dark:border-[#2a2a2a]`}>
+            <div className="relative w-8 h-8 rounded-full bg-teal-100 dark:bg-teal-900/60 border border-teal-200 dark:border-teal-800 flex items-center justify-center text-teal-700 dark:text-teal-400 shrink-0 shadow-sm">
               <User size={16} strokeWidth={2.5} />
-              <div className="absolute bottom-0 right-0 w-2.5 h-2.5 bg-green-500 border-2 border-white dark:border-slate-800 rounded-full"></div>
+              <div className="absolute bottom-0 right-0 w-2.5 h-2.5 bg-green-500 border-2 border-white dark:border-[#1a1a1a] rounded-full"></div>
             </div>
             {isExpanded && (
               <div className="flex-1 min-w-0 flex flex-col">
@@ -229,9 +230,8 @@ export default function Layout({ children, userRole, userEmail }) {
       </div>
 
       {/* Main Content Area */}
-      <div className="flex-1 overflow-x-hidden overflow-y-auto bg-slate-50/50 dark:bg-slate-900/50 relative">
-        {/* Agregamos un ligero fade/blur detrás del contenido principal como detalle decorativo (opcional) */}
-        <div className="absolute top-0 left-0 right-0 h-64 bg-gradient-to-b from-teal-50/40 dark:from-teal-900/10 to-transparent pointer-events-none -z-10"></div>
+      <div className="flex-1 overflow-x-hidden overflow-y-auto bg-slate-50/50 dark:bg-[#0d0d0d] relative">
+        <div className="absolute top-0 left-0 right-0 h-64 bg-gradient-to-b from-teal-50/40 dark:from-transparent to-transparent pointer-events-none -z-10"></div>
         <div className="h-full w-full max-w-[1600px] mx-auto p-4 md:p-8 animate-fade-in z-0">
           {children}
         </div>

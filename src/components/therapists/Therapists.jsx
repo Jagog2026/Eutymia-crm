@@ -107,10 +107,10 @@ export default function Therapists({ isEmbedded = false }) {
       <div className={`overflow-y-auto ${isEmbedded ? 'max-h-[calc(100vh-350px)]' : 'max-h-[calc(100vh-200px)]'} px-6 pb-6`}>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {therapists.map(therapist => (
-          <div key={therapist.id} className="bg-white dark:bg-slate-900 rounded-xl shadow-sm border overflow-hidden hover:shadow-md transition-shadow group">
+          <div key={therapist.id} className="bg-white dark:bg-[#111111] rounded-xl shadow-sm border overflow-hidden hover:shadow-md transition-shadow group">
             <div className="h-24 bg-teal-500 relative">
               <div className="absolute -bottom-10 left-6">
-                <div className="w-20 h-20 rounded-full bg-white dark:bg-slate-900 p-1 shadow-md">
+                <div className="w-20 h-20 rounded-full bg-white dark:bg-[#111111] p-1 shadow-md">
                   <div className="w-full h-full rounded-full bg-gray-100 dark:bg-slate-800 flex items-center justify-center overflow-hidden">
                     {therapist.photo_url ? (
                       <img src={therapist.photo_url} alt={therapist.name} className="w-full h-full object-cover" />
@@ -122,7 +122,7 @@ export default function Therapists({ isEmbedded = false }) {
               </div>
               <button 
                 onClick={() => handleEdit(therapist)}
-                className="absolute top-4 right-4 bg-white dark:bg-slate-900/20 hover:bg-white dark:bg-slate-900/30 text-white p-2 rounded-full backdrop-blur-sm transition-colors opacity-0 group-hover:opacity-100"
+                className="absolute top-4 right-4 bg-white dark:bg-[#111111] hover:bg-white dark:bg-[#111111] text-white p-2 rounded-full backdrop-blur-sm transition-colors opacity-0 group-hover:opacity-100"
               >
                 <Edit2 size={16} />
               </button>
@@ -147,7 +147,7 @@ export default function Therapists({ isEmbedded = false }) {
               </div>
 
               <div className="flex gap-2 pt-2">
-                <div className="flex-1 bg-gray-50 dark:bg-slate-800/50 rounded-lg p-2 text-center">
+                <div className="flex-1 bg-gray-50 dark:bg-[#1a1a1a] rounded-lg p-2 text-center">
                   <div className="flex items-center justify-center gap-1 text-xs text-gray-500 dark:text-slate-500 mb-1">
                     <Calendar size={12} /> Horarios
                   </div>
@@ -155,7 +155,7 @@ export default function Therapists({ isEmbedded = false }) {
                     {Object.values(therapist.schedule || {}).filter(d => d.active).length} días
                   </span>
                 </div>
-                <div className="flex-1 bg-gray-50 dark:bg-slate-800/50 rounded-lg p-2 text-center">
+                <div className="flex-1 bg-gray-50 dark:bg-[#1a1a1a] rounded-lg p-2 text-center">
                   <div className="flex items-center justify-center gap-1 text-xs text-gray-500 dark:text-slate-500 mb-1">
                     <CheckSquare size={12} /> Servicios
                   </div>

@@ -16,7 +16,7 @@ export default function LeadCard({
     <div
       draggable
       onDragStart={(e) => onDragStart(e, lead)}
-      className={`bg-white dark:bg-slate-900 p-3 rounded-lg shadow-sm border hover:shadow-md cursor-grab active:cursor-grabbing transition-all group relative ${isSelected ? 'ring-2 ring-teal-500 border-teal-500' : ''}`}
+      className={`bg-white dark:bg-[#111111] p-3 rounded-lg shadow-sm border hover:shadow-md cursor-grab active:cursor-grabbing transition-all group relative ${isSelected ? 'ring-2 ring-teal-500 border-teal-500' : ''}`}
     >
       <div className="flex justify-between items-start mb-2">
         <div className="flex items-start gap-2">
@@ -47,7 +47,7 @@ export default function LeadCard({
             <MoreHorizontal size={16} />
           </button>
           {openDropdownId === lead.id && (
-            <div className="absolute right-0 mt-2 w-40 bg-white dark:bg-slate-900 rounded-md shadow-lg z-10 border">
+            <div className="absolute right-0 mt-2 w-40 bg-white dark:bg-[#111111] rounded-md shadow-lg z-10 border">
               <button
                 onClick={() => {
                   onAddTask(lead);
@@ -91,7 +91,7 @@ export default function LeadCard({
         )}
 
         {lead.source && (
-          <div className="flex items-center gap-1.5 text-gray-600 dark:text-slate-400 font-medium bg-gray-50 dark:bg-slate-800/50 p-1.5 rounded">
+          <div className="flex items-center gap-1.5 text-gray-600 dark:text-slate-400 font-medium bg-gray-50 dark:bg-[#1a1a1a] p-1.5 rounded">
             <BookOpen size={12} /> {lead.source}
           </div>
         )}

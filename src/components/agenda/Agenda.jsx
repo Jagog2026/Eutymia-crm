@@ -334,7 +334,7 @@ export default function Agenda({ onReportsRefresh, userRole, therapistId }) {
       />
 
       {/* Main Content */}
-      <div className="flex-1 flex flex-col min-w-0 bg-white dark:bg-slate-900">
+      <div className="flex-1 flex flex-col min-w-0 bg-white dark:bg-[#111111]">
         <AgendaHeader
           currentDate={currentDate}
           onPrev={handlePrev}
@@ -369,7 +369,7 @@ export default function Agenda({ onReportsRefresh, userRole, therapistId }) {
 
       {/* Context Menus */}
       {showMenu && createPortal(
-        <div className="fixed bg-white dark:bg-slate-900 rounded-md shadow-xl border border-gray-200 dark:border-slate-800 py-1 z-[9999] w-48" style={{ top: showMenu.y, left: showMenu.x }}>
+        <div className="fixed bg-white dark:bg-[#111111] rounded-md shadow-xl border border-gray-200 dark:border-slate-800 py-1 z-[9999] w-48" style={{ top: showMenu.y, left: showMenu.x }}>
           <button onClick={() => handleNewAppointment(showMenu.time, showMenu.therapistId, showMenu.date)} className="w-full text-left px-4 py-2 text-sm text-gray-700 dark:text-slate-300 hover:bg-gray-100 dark:hover:bg-slate-800 flex items-center gap-2 transition-colors">
             <Plus size={16} /> Nueva Cita
           </button>
@@ -381,7 +381,7 @@ export default function Agenda({ onReportsRefresh, userRole, therapistId }) {
       )}
 
       {appointmentMenu && createPortal(
-        <div className="fixed bg-white dark:bg-slate-900 rounded-md shadow-xl border border-gray-200 dark:border-slate-800 py-1 z-[9999] w-48" style={{ top: appointmentMenu.y, left: appointmentMenu.x }}>
+        <div className="fixed bg-white dark:bg-[#111111] rounded-md shadow-xl border border-gray-200 dark:border-slate-800 py-1 z-[9999] w-48" style={{ top: appointmentMenu.y, left: appointmentMenu.x }}>
           <div className="flex bg-slate-100 dark:bg-slate-800 px-4 py-2 text-xs font-semibold text-gray-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-700 mb-1">Acciones</div>
           <button onClick={handleEdit} className="w-full text-left px-4 py-2 text-sm text-gray-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2 transition-colors">
             <Pencil size={16} /> Editar

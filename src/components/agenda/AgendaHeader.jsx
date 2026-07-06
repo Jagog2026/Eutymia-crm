@@ -17,7 +17,7 @@ export default function AgendaHeader({
   };
 
   return (
-    <div className="px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/90 backdrop-blur supports-[backdrop-filter]:bg-white dark:bg-slate-900/70 sticky top-0 z-30 shadow-sm">
+    <div className="px-4 py-3 border-b border-slate-200 dark:border-[#222222] bg-white dark:bg-[#111111] sticky top-0 z-30 shadow-sm dark:shadow-none">
       <div className="flex flex-col lg:flex-row gap-2 md:gap-3 lg:items-center lg:justify-between w-full">
         <div className="flex items-start gap-3 min-w-0">
           <div className="flex flex-col gap-0.5">
@@ -36,7 +36,7 @@ export default function AgendaHeader({
 
         <div className="flex flex-col sm:flex-row sm:flex-wrap gap-2 sm:items-center sm:justify-start lg:justify-end w-full">
           <div className="flex items-center gap-2 justify-start lg:justify-end w-full sm:w-auto">
-            <div className="flex items-center rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-sm overflow-hidden">
+            <div className="flex items-center rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#111111] shadow-sm overflow-hidden">
               <button onClick={onPrev} className="px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors" title="Día anterior">
                 <ChevronLeft size={18} />
               </button>
@@ -55,7 +55,7 @@ export default function AgendaHeader({
           </div>
 
           <div className="flex flex-wrap items-center gap-2 justify-start lg:justify-end w-full sm:w-auto">
-            <div className="inline-flex items-center rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-sm">
+            <div className="inline-flex items-center rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#111111] shadow-sm">
               <button
                 onClick={() => setView('day')}
                 className={`px-3 py-2 text-sm font-medium rounded-full transition-colors ${view === 'day' ? 'bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 shadow' : 'text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800'}`}

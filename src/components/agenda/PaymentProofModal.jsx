@@ -45,7 +45,7 @@ export default function PaymentProofModal({ isOpen, onClose, appointment, onProo
 
   return (
     <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-[60] p-4">
-      <div className="bg-white dark:bg-slate-900 rounded-xl shadow-2xl w-full max-w-sm border border-slate-200 dark:border-slate-700">
+      <div className="bg-white dark:bg-[#111111] rounded-xl shadow-2xl w-full max-w-sm border border-slate-200 dark:border-slate-700">
         {/* Header */}
         <div className="flex items-center justify-between px-5 py-4 border-b border-slate-200 dark:border-slate-700">
           <h2 className="text-base font-bold text-slate-800 dark:text-slate-200 flex items-center gap-2">

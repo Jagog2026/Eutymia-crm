@@ -317,7 +317,7 @@ export default function Leads() {
             {stages.map(stage => (
               <div 
                 key={stage.id} 
-                className="flex-1 flex flex-col bg-gray-50 dark:bg-slate-800/50 rounded-lg border min-w-[280px]"
+                className="flex-1 flex flex-col bg-gray-50 dark:bg-[#161616] rounded-lg border dark:border-[#222222] min-w-[280px]"
                 onDragOver={handleDragOver}
                 onDrop={(e) => handleDrop(e, stage.id)}
               >
@@ -341,7 +341,7 @@ export default function Leads() {
                       )}
                     </button>
                     {stage.name}
-                    <span className="bg-white dark:bg-slate-900 px-2 py-0.5 rounded-full text-xs shadow-sm border">
+                    <span className="bg-white dark:bg-[#111111] px-2 py-0.5 rounded-full text-xs shadow-sm border">
                       {leads.filter(l => l.status === stage.id).length}
                     </span>
                   </div>
@@ -351,7 +351,7 @@ export default function Leads() {
                         e.stopPropagation();
                         setIsModalOpen(true);
                       }}
-                      className="p-1 hover:bg-white dark:bg-slate-900 rounded-full transition-colors text-gray-600 dark:text-slate-400 hover:text-teal-600 pointer-events-auto"
+                      className="p-1 hover:bg-white dark:bg-[#111111] rounded-full transition-colors text-gray-600 dark:text-slate-400 hover:text-teal-600 pointer-events-auto"
                       title="Añadir nuevo lead"
                     >
                       <Plus size={18} />

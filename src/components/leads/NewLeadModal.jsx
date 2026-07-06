@@ -140,8 +140,8 @@ export default function NewLeadModal({ isOpen, onClose, onSave, initialData }) {
 
   return (
     <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-      <div className="bg-white dark:bg-slate-900 rounded-xl shadow-xl w-full max-w-md overflow-hidden">
-        <div className="flex justify-between items-center p-4 border-b bg-gray-50 dark:bg-slate-800/50">
+      <div className="bg-white dark:bg-[#111111] rounded-xl shadow-xl w-full max-w-md overflow-hidden">
+        <div className="flex justify-between items-center p-4 border-b bg-gray-50 dark:bg-[#1a1a1a]">
           <h2 className="text-lg font-semibold text-gray-800 dark:text-slate-200">{initialData ? 'Editar Lead' : 'Nuevo Lead'}</h2>
           <button onClick={onClose} className="text-gray-500 dark:text-slate-500 hover:text-gray-700 dark:text-slate-300">
             <X size={20} />

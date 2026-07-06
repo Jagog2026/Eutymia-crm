@@ -183,9 +183,9 @@ export default function AdminPanel() {
   }
 
   return (
-    <div className="h-full flex flex-col bg-gray-50 dark:bg-slate-800/50">
+    <div className="h-full flex flex-col bg-gray-50 dark:bg-[#0d0d0d]">
       {/* Header */}
-      <div className="bg-white dark:bg-slate-900 border-b">
+      <div className="bg-white dark:bg-[#111111] border-b">
         <div className="p-6">
           <div className="flex items-center justify-between mb-6">
             <div>
@@ -325,9 +325,9 @@ export default function AdminPanel() {
       {activeTab === 'users' ? (
         /* Users Table */
         <div className="flex-1 overflow-auto p-6">
-          <div className="bg-white dark:bg-slate-900 rounded-lg border shadow-sm">
+          <div className="bg-white dark:bg-[#111111] rounded-lg border shadow-sm">
             <table className="min-w-full divide-y divide-gray-200">
-              <thead className="bg-gray-50 dark:bg-slate-800/50">
+              <thead className="bg-gray-50 dark:bg-[#1a1a1a]">
                 <tr>
                   <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-slate-500 uppercase tracking-wider">
                     Usuario
@@ -349,11 +349,11 @@ export default function AdminPanel() {
                   </th>
                 </tr>
               </thead>
-              <tbody className="bg-white dark:bg-slate-900 divide-y divide-gray-200 dark:divide-slate-800">
+              <tbody className="bg-white dark:bg-[#111111] divide-y divide-gray-200 dark:divide-slate-800">
                 {filteredUsers.map((user) => {
                   const roleBadge = getRoleBadge(user);
                   return (
-                    <tr key={user.id} className="hover:bg-gray-50 dark:bg-slate-800/50">
+                    <tr key={user.id} className="hover:bg-gray-50 dark:hover:bg-[#1a1a1a] transition-colors">
                       <td className="px-6 py-4 whitespace-nowrap">
                         <div className="flex items-center">
                           <div className="h-10 w-10 rounded-full bg-gradient-to-br from-teal-400 to-teal-600 flex items-center justify-center text-white font-bold">
