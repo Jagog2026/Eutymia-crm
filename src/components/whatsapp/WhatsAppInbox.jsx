@@ -458,7 +458,7 @@ export default function WhatsAppInbox() {
                 className={`flex items-center gap-3 px-4 py-3 cursor-pointer border-b border-gray-50 transition-colors ${
                   selectedLead?.id === lead.id
                     ? 'bg-green-50 border-l-4 border-l-green-500'
-                    : 'hover:bg-gray-50 dark:bg-[#1a1a1a]'
+                    : 'hover:bg-gray-50 dark:hover:bg-[#1a1a1a]'
                 }`}
               >
                 {/* Avatar */}

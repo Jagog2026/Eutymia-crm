@@ -1,13 +1,40 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useCallback, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { supabase } from '../../lib/supabase';
-import { Plus, Lock, Trash2, Pencil, DollarSign } from 'lucide-react';
+import { Plus, Lock, Trash2, Pencil, DollarSign, AlertCircle } from 'lucide-react';
 import NewAppointmentModal from './NewAppointmentModal';
 import BlockScheduleModal from './BlockScheduleModal';
 import PaymentProofModal from './PaymentProofModal';
+import ConfirmDialog from './ConfirmDialog';
 import AgendaSidebar from './AgendaSidebar';
 import AgendaHeader from './AgendaHeader';
 import AgendaGrid from './AgendaGrid';
+
+// Build the visible date range (as local YYYY-MM-DD strings) for the given base date + view.
+// Local date strings avoid the UTC shift that toISOString() introduces in UTC- timezones.
+function getDateRange(baseDate, view) {
+  const start = new Date(baseDate);
+  const end = new Date(baseDate);
+
+  if (view === 'week') {
+    const day = start.getDay();
+    const diff = start.getDate() - day + (day === 0 ? -6 : 1);
+    start.setDate(diff);
+    start.setHours(0, 0, 0, 0);
+
+    end.setDate(start.getDate() + 6);
+    end.setHours(23, 59, 59, 999);
+  } else {
+    start.setHours(0, 0, 0, 0);
+    end.setHours(23, 59, 59, 999);
+  }
+
+  const fmtDate = (d) => {
+    const p = (n) => String(n).padStart(2, '0');
+    return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+  };
+  return { startDateStr: fmtDate(start), endDateStr: fmtDate(end) };
+}
 
 export default function Agenda({ onReportsRefresh, userRole, therapistId }) {
   // State
@@ -17,8 +44,10 @@ export default function Agenda({ onReportsRefresh, userRole, therapistId }) {
   const [therapists, setTherapists] = useState([]);
   const [selectedTherapists, setSelectedTherapists] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [refreshing, setRefreshing] = useState(false);
+  const [realtimeStatus, setRealtimeStatus] = useState('CONNECTING');
   const [canViewAllTherapists, setCanViewAllTherapists] = useState(false);
-  
+
   // Modals & Menus
   const [showNewAppointmentModal, setShowNewAppointmentModal] = useState(false);
   const [showBlockModal, setShowBlockModal] = useState(false);
@@ -27,18 +56,55 @@ export default function Agenda({ onReportsRefresh, userRole, therapistId }) {
   const [currentAppointmentForProof, setCurrentAppointmentForProof] = useState(null);
   const [appointmentMenu, setAppointmentMenu] = useState(null);
   const [showMenu, setShowMenu] = useState(null); // Context menu for empty slots
+  const [pendingDelete, setPendingDelete] = useState(null);
+  const [actionError, setActionError] = useState(null);
 
-  // Close menus on Escape
+  const fetchAbortRef = useRef(null);
+  const actionErrorTimeoutRef = useRef(null);
+
+  // Kept in sync so the Realtime handler (subscribed once) always reads the current filter.
+  const selectedTherapistsRef = useRef(selectedTherapists);
+  const currentDateRef = useRef(currentDate);
+  const viewRef = useRef(view);
+  useEffect(() => { selectedTherapistsRef.current = selectedTherapists; }, [selectedTherapists]);
+  useEffect(() => { currentDateRef.current = currentDate; }, [currentDate]);
+  useEffect(() => { viewRef.current = view; }, [view]);
+
+  const showActionError = useCallback((message) => {
+    setActionError(message);
+    if (actionErrorTimeoutRef.current) clearTimeout(actionErrorTimeoutRef.current);
+    actionErrorTimeoutRef.current = setTimeout(() => setActionError(null), 4000);
+  }, []);
+
+  useEffect(() => () => {
+    if (actionErrorTimeoutRef.current) clearTimeout(actionErrorTimeoutRef.current);
+  }, []);
+
+  // Close menus on Escape / handle keyboard shortcuts
   useEffect(() => {
+    const isModalOpen = showNewAppointmentModal || showBlockModal || showPaymentProofModal ||
+      !!pendingDelete || !!showMenu || !!appointmentMenu;
+
     const onKeyDown = (e) => {
       if (e.key === 'Escape') {
         setShowMenu(null);
         setAppointmentMenu(null);
+        setPendingDelete(null);
+        return;
       }
+
+      const t = e.target;
+      const isTypingTarget = t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable);
+      if (isModalOpen || isTypingTarget) return;
+
+      if (e.key === 'ArrowLeft') { e.preventDefault(); handlePrev(); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); handleNext(); }
+      else if (e.key === 't' || e.key === 'T') { e.preventDefault(); handleToday(); }
+      else if (e.key === 'n' || e.key === 'N') { e.preventDefault(); handleNewAppointment(); }
     };
     document.addEventListener('keydown', onKeyDown);
     return () => document.removeEventListener('keydown', onKeyDown);
-  }, []);
+  }, [showNewAppointmentModal, showBlockModal, showPaymentProofModal, pendingDelete, showMenu, appointmentMenu, currentDate, view, selectedTherapists]);
 
   // Initial Load
   useEffect(() => {
@@ -61,10 +127,10 @@ export default function Agenda({ onReportsRefresh, userRole, therapistId }) {
         .select('*')
         .eq('active', true)
         .order('name');
-      
+
       if (therapistsData) {
         setTherapists(therapistsData);
-        
+
         // 2. Determine User Role & Selection based on props
         const canSeeAll = userRole === 'admin' || userRole === 'reception';
         setCanViewAllTherapists(canSeeAll);
@@ -93,48 +159,77 @@ export default function Agenda({ onReportsRefresh, userRole, therapistId }) {
       return;
     }
 
+    // Cancel any in-flight request so a slow, stale response can never overwrite a newer one.
+    fetchAbortRef.current?.abort();
+    const controller = new AbortController();
+    fetchAbortRef.current = controller;
+    setRefreshing(true);
+
     try {
-      let query = supabase
+      const { startDateStr, endDateStr } = getDateRange(baseDate, view);
+
+      const { data, error } = await supabase
         .from('appointments')
         .select('*, therapists(name, color)')
-        .in('therapist_id', selectedTherapists);
+        .in('therapist_id', selectedTherapists)
+        .gte('date', startDateStr)
+        .lte('date', endDateStr)
+        .abortSignal(controller.signal);
 
-      // Date Range Calculation
-      const start = new Date(baseDate);
-      const end = new Date(baseDate);
-
-      if (view === 'week') {
-        const day = start.getDay();
-        const diff = start.getDate() - day + (day === 0 ? -6 : 1);
-        start.setDate(diff);
-        start.setHours(0, 0, 0, 0);
-        
-        end.setDate(start.getDate() + 6);
-        end.setHours(23, 59, 59, 999);
-      } else {
-        start.setHours(0, 0, 0, 0);
-        end.setHours(23, 59, 59, 999);
-      }
-
-      // Build date strings from local components — toISOString() shifts to UTC
-      // and can produce the wrong calendar date in UTC- timezones (e.g. Mexico UTC-5/-6).
-      const fmtDate = (d) => {
-        const p = (n) => String(n).padStart(2, '0');
-        return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
-      };
-      const startDateStr = fmtDate(start);
-      const endDateStr   = fmtDate(end);
-
-      query = query.gte('date', startDateStr).lte('date', endDateStr);
-
-      const { data, error } = await query;
-      
       if (error) throw error;
       setAppointments(data || []);
     } catch (error) {
+      if (error?.name === 'AbortError') return; // superseded by a newer request
       console.error('Error fetching appointments:', error);
+    } finally {
+      if (fetchAbortRef.current === controller) setRefreshing(false);
     }
   };
+
+  // ── Realtime: keep the agenda in sync across tabs/users ──────────
+  const therapistsById = useMemo(() => {
+    const map = {};
+    therapists.forEach(t => { map[t.id] = { name: t.name, color: t.color }; });
+    return map;
+  }, [therapists]);
+
+  const handleRealtimeChange = useCallback((payload) => {
+    if (payload.eventType === 'DELETE') {
+      const oldId = payload.old?.id;
+      if (!oldId) return;
+      setAppointments(list => list.filter(a => a.id !== oldId));
+      return;
+    }
+
+    const row = payload.new;
+    if (!row) return;
+
+    const { startDateStr, endDateStr } = getDateRange(currentDateRef.current, viewRef.current);
+    const isVisible = selectedTherapistsRef.current.includes(row.therapist_id) &&
+      row.date >= startDateStr && row.date <= endDateStr;
+
+    const merged = { ...row, therapists: therapistsById[row.therapist_id] };
+
+    setAppointments(list => {
+      const exists = list.some(a => a.id === row.id);
+      if (!isVisible) return exists ? list.filter(a => a.id !== row.id) : list;
+      if (exists) return list.map(a => (a.id === row.id ? { ...a, ...merged } : a));
+      return [...list, merged];
+    });
+  }, [therapistsById]);
+
+  useEffect(() => {
+    if (therapists.length === 0) return;
+
+    const channel = supabase
+      .channel('agenda-appointments')
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'appointments' }, handleRealtimeChange)
+      .subscribe((status) => setRealtimeStatus(status));
+
+    return () => {
+      supabase.removeChannel(channel);
+    };
+  }, [therapists, handleRealtimeChange]);
 
   // Date Navigation
   const handlePrev = () => {
@@ -190,26 +285,29 @@ export default function Agenda({ onReportsRefresh, userRole, therapistId }) {
   };
 
   const handleNewAppointment = (time = null, therapistId = null, date = null) => {
-    setNewAppointmentDetails({ 
-      time, 
-      therapistId: therapistId || (selectedTherapists.length === 1 ? selectedTherapists[0] : null), 
-      date: date || currentDate 
+    setNewAppointmentDetails({
+      time,
+      therapistId: therapistId || (selectedTherapists.length === 1 ? selectedTherapists[0] : null),
+      date: date || currentDate
     });
     setShowNewAppointmentModal(true);
     setShowMenu(null);
   };
 
   const handleBlockSchedule = (time = null, therapistId = null, date = null) => {
-    setNewAppointmentDetails({ 
-      time, 
-      therapistId: therapistId || (selectedTherapists.length === 1 ? selectedTherapists[0] : null), 
-      date: date || currentDate 
+    setNewAppointmentDetails({
+      time,
+      therapistId: therapistId || (selectedTherapists.length === 1 ? selectedTherapists[0] : null),
+      date: date || currentDate
     });
     setShowBlockModal(true);
     setShowMenu(null);
   };
 
   const handleDrop = async (appointmentId, newDate, newTherapistId) => {
+    const snapshot = appointments.find(a => a.id === appointmentId);
+    if (!snapshot) return;
+
     try {
       const newH = newDate.getHours();
       const newM = newDate.getMinutes();
@@ -221,10 +319,9 @@ export default function Agenda({ onReportsRefresh, userRole, therapistId }) {
       const updates = { date: dateStr, time: timeStr };
 
       // Preserve duration when moving
-      const app = appointments.find(a => a.id === appointmentId);
-      if (app?.time && app?.end_time) {
-        const [sh, sm] = app.time.split(':').map(Number);
-        const [eh, em] = app.end_time.split(':').map(Number);
+      if (snapshot.time && snapshot.end_time) {
+        const [sh, sm] = snapshot.time.split(':').map(Number);
+        const [eh, em] = snapshot.end_time.split(':').map(Number);
         const durationMin = (eh * 60 + em) - (sh * 60 + sm);
         if (durationMin > 0) {
           const endMin = newH * 60 + newM + durationMin;
@@ -234,40 +331,79 @@ export default function Agenda({ onReportsRefresh, userRole, therapistId }) {
 
       if (newTherapistId) updates.therapist_id = newTherapistId;
 
+      // Optimistic patch — the joined `therapists` field doesn't follow the FK change on its own.
+      const optimisticPatch = { ...updates };
+      if (newTherapistId && newTherapistId !== snapshot.therapist_id) {
+        const t = therapists.find(t => t.id === newTherapistId);
+        if (t) optimisticPatch.therapists = { name: t.name, color: t.color };
+      }
+      setAppointments(list => list.map(a => (a.id === appointmentId ? { ...a, ...optimisticPatch } : a)));
+
       const { error } = await supabase.from('appointments').update(updates).eq('id', appointmentId);
       if (error) throw error;
-      fetchAppointments();
     } catch (error) {
       console.error('Error moving appointment:', error);
+      setAppointments(list => list.map(a => (a.id === appointmentId ? snapshot : a)));
+      showActionError('No se pudo mover la cita.');
     }
   };
 
   // Menu Actions
   const updateStatus = async (status) => {
     if (!appointmentMenu?.appointment) return;
-    await supabase.from('appointments').update({ status }).eq('id', appointmentMenu.appointment.id);
-    fetchAppointments();
+    const target = appointmentMenu.appointment;
     setAppointmentMenu(null);
+    setAppointments(list => list.map(a => (a.id === target.id ? { ...a, status } : a)));
+
+    const { error } = await supabase.from('appointments').update({ status }).eq('id', target.id);
+    if (error) {
+      setAppointments(list => list.map(a => (a.id === target.id ? target : a)));
+      showActionError('No se pudo actualizar el estado.');
+    }
   };
 
   const updatePayment = async (status) => {
     if (!appointmentMenu?.appointment) return;
+    const target = appointmentMenu.appointment;
+
     if (status === 'paid') {
-      setCurrentAppointmentForProof(appointmentMenu.appointment);
+      setCurrentAppointmentForProof(target);
       setShowPaymentProofModal(true);
-    } else {
-      await supabase.from('appointments').update({ payment_status: status }).eq('id', appointmentMenu.appointment.id);
-      fetchAppointments();
+      setAppointmentMenu(null);
+      return;
     }
+
+    setAppointmentMenu(null);
+    setAppointments(list => list.map(a => (a.id === target.id ? { ...a, payment_status: status } : a)));
+
+    const { error } = await supabase.from('appointments').update({ payment_status: status }).eq('id', target.id);
+    if (error) {
+      setAppointments(list => list.map(a => (a.id === target.id ? target : a)));
+      showActionError('No se pudo actualizar el pago.');
+    }
+  };
+
+  const handlePaymentSaved = (patch) => {
+    setAppointments(list => list.map(a => (a.id === patch.id ? { ...a, ...patch } : a)));
+    if (onReportsRefresh) onReportsRefresh();
+  };
+
+  const handleDelete = () => {
+    if (!appointmentMenu?.appointment) return;
+    setPendingDelete(appointmentMenu.appointment);
     setAppointmentMenu(null);
   };
 
-  const handleDelete = async () => {
-    if (!appointmentMenu?.appointment) return;
-    if (confirm('¿Estás seguro de eliminar esta cita?')) {
-      await supabase.from('appointments').delete().eq('id', appointmentMenu.appointment.id);
-      fetchAppointments();
-      setAppointmentMenu(null);
+  const confirmDelete = async () => {
+    if (!pendingDelete) return;
+    const removed = pendingDelete;
+    setPendingDelete(null);
+    setAppointments(list => list.filter(a => a.id !== removed.id));
+
+    const { error } = await supabase.from('appointments').delete().eq('id', removed.id);
+    if (error) {
+      setAppointments(list => [...list, removed]);
+      showActionError('No se pudo eliminar la cita.');
     }
   };
 
@@ -319,7 +455,7 @@ export default function Agenda({ onReportsRefresh, userRole, therapistId }) {
   return (
     <div className="flex h-full bg-gradient-to-br from-slate-50 dark:from-slate-900 via-white dark:via-slate-900 to-slate-100 dark:to-slate-900 rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700 shadow-xl" onClick={() => { setShowMenu(null); setAppointmentMenu(null); }}>
       {/* Sidebar */}
-      <AgendaSidebar 
+      <AgendaSidebar
         currentDate={currentDate}
         onDateChange={setCurrentDate}
         therapists={therapists}
@@ -327,7 +463,7 @@ export default function Agenda({ onReportsRefresh, userRole, therapistId }) {
         canViewAllTherapists={canViewAllTherapists}
         onToggleTherapist={(id) => {
           if (!canViewAllTherapists) return; // Prevent toggling if not allowed
-          setSelectedTherapists(prev => 
+          setSelectedTherapists(prev =>
             prev.includes(id) ? prev.filter(t => t !== id) : [...prev, id]
           );
         }}
@@ -345,25 +481,22 @@ export default function Agenda({ onReportsRefresh, userRole, therapistId }) {
           view={view}
           setView={(v) => { setView(v); setShowMenu(null); setAppointmentMenu(null); }}
           selectedTherapistName={selectedTherapistName}
+          refreshing={refreshing}
+          realtimeStatus={realtimeStatus}
         />
 
         <div className="flex-1 overflow-hidden relative">
-          {loading ? (
-            <div className="flex items-center justify-center h-full">
-              <div className="animate-spin rounded-full h-8 w-8 border-2 border-slate-200 dark:border-slate-700 border-t-teal-600"></div>
-            </div>
-          ) : (
-            <AgendaGrid 
-              date={currentDate}
-              view={view}
-              appointments={appointments}
-              therapists={therapists}
-              selectedTherapists={selectedTherapists}
-              onTimeClick={handleTimeClick}
-              onAppointmentClick={handleAppointmentClick}
-              onDrop={handleDrop}
-            />
-          )}
+          <AgendaGrid
+            date={currentDate}
+            view={view}
+            appointments={appointments}
+            therapists={therapists}
+            selectedTherapists={selectedTherapists}
+            loading={loading}
+            onTimeClick={handleTimeClick}
+            onAppointmentClick={handleAppointmentClick}
+            onDrop={handleDrop}
+          />
         </div>
       </div>
 
@@ -424,30 +557,44 @@ export default function Agenda({ onReportsRefresh, userRole, therapistId }) {
       )}
 
       {/* Modals */}
-      <NewAppointmentModal 
-        isOpen={showNewAppointmentModal} 
-        onClose={() => setShowNewAppointmentModal(false)} 
-        initialDetails={newAppointmentDetails} 
-        onSave={fetchAppointments} 
+      <NewAppointmentModal
+        isOpen={showNewAppointmentModal}
+        onClose={() => setShowNewAppointmentModal(false)}
+        initialDetails={newAppointmentDetails}
+        onSave={fetchAppointments}
         therapists={therapists}
         userRole={userRole}
         therapistId={therapistId}
       />
-      <BlockScheduleModal 
-        isOpen={showBlockModal} 
-        onClose={() => setShowBlockModal(false)} 
-        initialDetails={newAppointmentDetails} 
-        onSave={fetchAppointments} 
+      <BlockScheduleModal
+        isOpen={showBlockModal}
+        onClose={() => setShowBlockModal(false)}
+        initialDetails={newAppointmentDetails}
+        onSave={fetchAppointments}
       />
       <PaymentProofModal
         isOpen={showPaymentProofModal}
         onClose={() => setShowPaymentProofModal(false)}
         appointment={currentAppointmentForProof}
-        onProofUploaded={() => {
-          fetchAppointments();
-          if (onReportsRefresh) onReportsRefresh();
-        }}
+        onSaved={handlePaymentSaved}
       />
+      <ConfirmDialog
+        isOpen={!!pendingDelete}
+        title="Eliminar cita"
+        message={pendingDelete ? `¿Eliminar la cita de ${pendingDelete.patient_name || 'este paciente'}? Esta acción no se puede deshacer.` : ''}
+        confirmLabel="Eliminar"
+        destructive
+        onConfirm={confirmDelete}
+        onClose={() => setPendingDelete(null)}
+      />
+
+      {/* Action error toast */}
+      {actionError && (
+        <div className="fixed bottom-4 right-4 z-[70] flex items-center gap-2 bg-red-50 dark:bg-red-900/30 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-300 text-sm px-4 py-3 rounded-lg shadow-lg">
+          <AlertCircle size={16} className="shrink-0" />
+          {actionError}
+        </div>
+      )}
     </div>
   );
 }

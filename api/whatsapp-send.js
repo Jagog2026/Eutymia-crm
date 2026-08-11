@@ -1,10 +1,4 @@
 // api/whatsapp-send.js
-import { createClient } from '@supabase/supabase-js';
-
-const SUPABASE_URL = 'https://kpsoolwetgrdyglyxmhc.supabase.co';
-const SUPABASE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY || 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imtwc29vbHdldGdyZHlnbHl4bWhjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Njc3ODQ1MzksImV4cCI6MjA4MzM2MDUzOX0.ia8Dnw6r3lZ7-ProijkkzJUrTyEjSGgNJtUOWpUpalM';
-
-const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
 
 const WHATSAPP_API_URL = 'https://graph.facebook.com/v21.0';
 const PHONE_NUMBER_ID = process.env.WHATSAPP_PHONE_NUMBER_ID;
@@ -25,7 +19,7 @@ export default async function handler(req, res) {
   }
 
   try {
-    const { to, message, leadId, type = 'text' } = req.body;
+    const { to, message, type = 'text' } = req.body;
 
     if (!to || !message) {
       return res.status(400).json({ error: 'Se requiere "to" y "message"' });

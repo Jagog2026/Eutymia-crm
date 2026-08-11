@@ -201,7 +201,7 @@ export default function BlockScheduleModal({ isOpen, onClose, onSave, initialDet
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 text-sm font-medium text-gray-700 dark:text-slate-300 bg-white dark:bg-[#111111] border border-gray-300 dark:border-slate-600 rounded-md hover:bg-gray-50 dark:bg-[#1a1a1a]"
+              className="px-4 py-2 text-sm font-medium text-gray-700 dark:text-slate-300 bg-white dark:bg-[#111111] border border-gray-300 dark:border-slate-600 rounded-md hover:bg-gray-50 dark:hover:bg-[#1a1a1a]"
             >
               Cancelar
             </button>

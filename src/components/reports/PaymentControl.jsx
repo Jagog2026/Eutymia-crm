@@ -184,7 +184,7 @@ export default function PaymentControl({ onPaymentChanged, selectedMonth, select
               </tr>
             ) : (
               filteredAppointments.map((app) => (
-                <tr key={app.id} className="hover:bg-gray-50 dark:bg-[#1a1a1a]">
+                <tr key={app.id} className="hover:bg-gray-50 dark:hover:bg-[#1a1a1a]">
                   <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-slate-500">
                     {new Date(app.date).toLocaleDateString()}
                     <div className="text-xs text-gray-400">{app.time}</div>

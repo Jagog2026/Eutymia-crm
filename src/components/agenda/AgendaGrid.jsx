@@ -1,15 +1,16 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { DollarSign, User, Lock } from 'lucide-react';
 
-export default function AgendaGrid({ 
-  date, 
-  view, 
-  appointments, 
-  therapists, 
-  selectedTherapists, 
-  onTimeClick, 
-  onAppointmentClick, 
-  onDrop 
+export default function AgendaGrid({
+  date,
+  view,
+  appointments,
+  therapists,
+  selectedTherapists,
+  loading,
+  onTimeClick,
+  onAppointmentClick,
+  onDrop
 }) {
   const hours = Array.from({ length: 15 }, (_, i) => i + 8); // 08:00 to 22:00
   const hourHeight = 84;
@@ -50,6 +51,7 @@ export default function AgendaGrid({
   // Hooks at top level (must not be inside conditionals)
   const scrollContainerRef = useRef(null);
   const nowLineRef = useRef(null);
+  const [dragOverCell, setDragOverCell] = useState(null);
 
   const now = new Date();
   const isCurrentDay = isToday(date);
@@ -63,6 +65,43 @@ export default function AgendaGrid({
     }
   }, [date, view]);
 
+  // ══════════════════════════════════════════════════════════════
+  //  LOADING SKELETON — only during the very first load, preserves
+  //  the grid's shape instead of collapsing it behind a spinner.
+  // ══════════════════════════════════════════════════════════════
+  if (loading) {
+    return (
+      <div className="flex flex-col h-full overflow-hidden bg-white dark:bg-[#111111] animate-pulse">
+        <div className="flex border-b border-slate-200 dark:border-slate-800" style={{ height: 60 }}>
+          <div className="border-r border-slate-100 dark:border-slate-800" style={{ width: timeColumnWidth }} />
+          {[0, 1, 2].map(i => (
+            <div key={i} className="flex-1 flex items-center gap-3 px-4 border-r border-slate-100 dark:border-slate-800">
+              <div className="w-9 h-9 rounded-full bg-slate-200 dark:bg-slate-800 shrink-0" />
+              <div className="flex-1 space-y-1.5">
+                <div className="h-2.5 w-24 rounded bg-slate-200 dark:bg-slate-800" />
+                <div className="h-2 w-16 rounded bg-slate-100 dark:bg-slate-800/60" />
+              </div>
+            </div>
+          ))}
+        </div>
+        <div className="flex-1 overflow-hidden">
+          {hours.slice(0, 8).map((hour, idx) => (
+            <div key={hour} className="flex border-b border-slate-100 dark:border-slate-800" style={{ height: hourHeight }}>
+              <div className="border-r border-slate-100 dark:border-slate-800 flex items-center justify-center" style={{ width: timeColumnWidth }}>
+                <div className="h-2.5 w-6 rounded bg-slate-200 dark:bg-slate-800" />
+              </div>
+              {[0, 1, 2].map(col => (
+                <div key={col} className="flex-1 border-r border-slate-100 dark:border-slate-800 p-2">
+                  {(idx + col) % 3 === 0 && <div className="h-14 rounded-md bg-slate-100 dark:bg-slate-800/70" />}
+                </div>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
+    );
+  }
+
   // ── Appointment Card (day view) ──────────────────────────────
   const renderAppointmentCard = (app, { compact = false, style } = {}) => {
     const config = statusConfig[app.status] || statusConfig.default;
@@ -75,6 +114,7 @@ export default function AgendaGrid({
         key={app.id}
         draggable={!isBlocked}
         onDragStart={(e) => e.dataTransfer.setData('appointmentId', app.id)}
+        onDragEnd={() => setDragOverCell(null)}
         onClick={(e) => { e.stopPropagation(); onAppointmentClick(e, app); }}
         className={`absolute inset-x-1.5 rounded-md border shadow-sm cursor-pointer overflow-hidden
           hover:shadow-md hover:ring-2 transition-all duration-150 z-[2] group ${config.card}`}
@@ -253,16 +293,25 @@ export default function AgendaGrid({
                       return isSameDate && appHour === hour && a.therapist_id === therapist.id;
                     });
 
+                    const cellKey = `${therapist.id}-${hour}`;
+                    const isDragOver = dragOverCell === cellKey;
+
                     return (
                       <div
-                        key={`${therapist.id}-${hour}`}
+                        key={cellKey}
                         className={`border-r border-slate-100 dark:border-slate-800 relative group/cell transition-colors
-                          ${isEven ? 'bg-white dark:bg-[#111111]' : 'bg-slate-50/40 dark:bg-[#141414]'}
+                          ${isDragOver ? 'bg-indigo-100/60 dark:bg-indigo-500/20 ring-2 ring-indigo-400 ring-inset' : isEven ? 'bg-white dark:bg-[#111111]' : 'bg-slate-50/40 dark:bg-[#141414]'}
                           hover:bg-indigo-50/40`}
                         onClick={(e) => onTimeClick(e, `${String(hour).padStart(2, '0')}:00`, therapist.id, date)}
-                        onDragOver={(e) => e.preventDefault()}
+                        onDragOver={(e) => { e.preventDefault(); setDragOverCell(cellKey); }}
+                        onDragLeave={(e) => {
+                          if (!e.currentTarget.contains(e.relatedTarget)) {
+                            setDragOverCell(k => (k === cellKey ? null : k));
+                          }
+                        }}
                         onDrop={(e) => {
                           e.preventDefault();
+                          setDragOverCell(null);
                           const appId = e.dataTransfer.getData('appointmentId');
                           if (appId) {
                             const targetDate = new Date(date);
@@ -402,7 +451,7 @@ export default function AgendaGrid({
               const today = isToday(d);
               return (
                 <div key={d.toISOString()}
-                  className={`flex-1 py-2.5 px-2 border-r border-slate-100 dark:border-slate-800 text-center ${today ? 'bg-indigo-50/60 dark:bg-[#1a1a1a]' : ''}`}
+                  className={`flex-1 py-2.5 px-2 border-r border-slate-100 dark:border-slate-800 text-center ${today ? 'bg-indigo-50/60 dark:bg-indigo-500/10' : ''}`}
                   style={{ minWidth: weekColumnMinWidth }}
                 >
                   <div className="text-[10px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-1">
@@ -457,16 +506,24 @@ export default function AgendaGrid({
                     {/* Hour rows (background + click areas) */}
                     {hours.map((hour, idx) => {
                       const isEven = idx % 2 === 0;
+                      const cellKey = `${d.getTime()}-${hour}`;
+                      const isDragOver = dragOverCell === cellKey;
                       return (
                         <div key={hour}
                           className={`absolute left-0 right-0 border-b border-slate-100 dark:border-slate-800 group/cell cursor-pointer transition-colors
-                            ${today ? 'bg-indigo-50/20 dark:bg-[#161616]' : isEven ? 'bg-white dark:bg-[#111111]' : 'bg-slate-50/40 dark:bg-[#141414]'}
+                            ${isDragOver ? 'bg-indigo-100/60 dark:bg-indigo-500/20 ring-2 ring-indigo-400 ring-inset' : today ? 'bg-indigo-50/20 dark:bg-indigo-500/5' : isEven ? 'bg-white dark:bg-[#111111]' : 'bg-slate-50/40 dark:bg-[#141414]'}
                             hover:bg-indigo-50/50 dark:hover:bg-[#1e1e1e]`}
                           style={{ top: idx * hourHeight, height: hourHeight }}
                           onClick={(e) => onTimeClick(e, `${String(hour).padStart(2, '0')}:00`, selectedTherapists[0], d)}
-                          onDragOver={(e) => e.preventDefault()}
+                          onDragOver={(e) => { e.preventDefault(); setDragOverCell(cellKey); }}
+                          onDragLeave={(e) => {
+                            if (!e.currentTarget.contains(e.relatedTarget)) {
+                              setDragOverCell(k => (k === cellKey ? null : k));
+                            }
+                          }}
                           onDrop={(e) => {
                             e.preventDefault();
+                            setDragOverCell(null);
                             const appId = e.dataTransfer.getData('appointmentId');
                             if (appId) {
                               const td = new Date(d);

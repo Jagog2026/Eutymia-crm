@@ -144,7 +144,7 @@ export default function ExpenseModal({ isOpen, onClose, onSave, expense = null }
                 className={`py-2 px-4 rounded-lg border text-sm font-medium transition-colors ${
                   formData.type === 'fixed'
                     ? 'bg-blue-50 border-blue-200 text-blue-700'
-                    : 'bg-white dark:bg-[#111111] border-gray-200 dark:border-slate-700 text-gray-600 dark:text-slate-400 hover:bg-gray-50 dark:bg-[#1a1a1a]'
+                    : 'bg-white dark:bg-[#111111] border-gray-200 dark:border-slate-700 text-gray-600 dark:text-slate-400 hover:bg-gray-50 dark:hover:bg-[#1a1a1a]'
                 }`}
               >
                 Gasto Fijo
@@ -155,7 +155,7 @@ export default function ExpenseModal({ isOpen, onClose, onSave, expense = null }
                 className={`py-2 px-4 rounded-lg border text-sm font-medium transition-colors ${
                   formData.type === 'variable'
                     ? 'bg-purple-50 border-purple-200 text-purple-700'
-                    : 'bg-white dark:bg-[#111111] border-gray-200 dark:border-slate-700 text-gray-600 dark:text-slate-400 hover:bg-gray-50 dark:bg-[#1a1a1a]'
+                    : 'bg-white dark:bg-[#111111] border-gray-200 dark:border-slate-700 text-gray-600 dark:text-slate-400 hover:bg-gray-50 dark:hover:bg-[#1a1a1a]'
                 }`}
               >
                 Gasto Variable

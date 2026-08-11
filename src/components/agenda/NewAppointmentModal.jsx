@@ -220,29 +220,34 @@ export default function NewAppointmentModal({
       const overlapOr = `end_time.gt.${slotStart},and(end_time.is.null,time.gte.${slotStart})`;
       const selectedBranch = appointment.branch || (isOnlineService(appointment.service) ? 'En linea' : '');
 
-      if (selectedBranch && selectedBranch !== 'En linea') {
-        let q = supabase.from('appointments').select('id, time, end_time, therapist_id, patient_name')
-          .eq('date', appointment.date).eq('branch', selectedBranch)
-          .neq('status', 'cancelado').neq('status', 'blocked')
-          .lt('time', slotEnd).or(overlapOr);
-        if (appointment.id) q = q.neq('id', appointment.id);
-        const { data: conflicts } = await q;
-        if (conflicts?.length) {
-          const others = conflicts.filter(c => c.therapist_id !== appointment.therapist_id);
-          if (others.length) {
-            const names = others.map(c => therapists.find(t => t.id === c.therapist_id)?.name ?? 'Otro terapeuta');
-            throw new Error(`Conflicto de espacio: "${selectedBranch}" ya tiene cita con ${names.join(', ')} en ese horario.`);
-          }
-          const same = conflicts.filter(c => c.therapist_id === appointment.therapist_id);
-          if (same.length) throw new Error(`El terapeuta ya tiene cita a las ${same[0].time} con ${same[0].patient_name}.`);
-        }
-      } else if (selectedBranch === 'En linea') {
-        let q = supabase.from('appointments').select('id, time, patient_name')
+      // Therapist-wide conflict (any branch, incluye bloqueos de horario) — un terapeuta
+      // no puede tener dos citas a la vez ni ser agendado sobre un horario bloqueado,
+      // sin importar la sucursal.
+      {
+        let q = supabase.from('appointments').select('id, time, end_time, patient_name, status')
           .eq('date', appointment.date).eq('therapist_id', appointment.therapist_id)
           .neq('status', 'cancelado').lt('time', slotEnd).or(overlapOr);
         if (appointment.id) q = q.neq('id', appointment.id);
         const { data: conflicts } = await q;
-        if (conflicts?.length) throw new Error(`El terapeuta ya tiene cita a las ${conflicts[0].time} con ${conflicts[0].patient_name}.`);
+        if (conflicts?.length) {
+          const blocked = conflicts.find(c => c.status === 'blocked');
+          if (blocked) throw new Error(`El terapeuta tiene el horario bloqueado a las ${blocked.time}.`);
+          throw new Error(`El terapeuta ya tiene cita a las ${conflicts[0].time} con ${conflicts[0].patient_name}.`);
+        }
+      }
+
+      // Conflicto de espacio — la misma sucursal física ocupada por otro terapeuta.
+      if (selectedBranch && selectedBranch !== 'En linea') {
+        let q = supabase.from('appointments').select('id, time, end_time, therapist_id, patient_name')
+          .eq('date', appointment.date).eq('branch', selectedBranch)
+          .neq('status', 'cancelado').neq('therapist_id', appointment.therapist_id)
+          .lt('time', slotEnd).or(overlapOr);
+        if (appointment.id) q = q.neq('id', appointment.id);
+        const { data: conflicts } = await q;
+        if (conflicts?.length) {
+          const names = conflicts.map(c => therapists.find(t => t.id === c.therapist_id)?.name ?? 'Otro terapeuta');
+          throw new Error(`Conflicto de espacio: "${selectedBranch}" ya tiene cita con ${names.join(', ')} en ese horario.`);
+        }
       }
 
       // Resolve patient name for new patients

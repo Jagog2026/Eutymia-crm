@@ -122,7 +122,7 @@ export default function Therapists({ isEmbedded = false }) {
               </div>
               <button 
                 onClick={() => handleEdit(therapist)}
-                className="absolute top-4 right-4 bg-white dark:bg-[#111111] hover:bg-white dark:bg-[#111111] text-white p-2 rounded-full backdrop-blur-sm transition-colors opacity-0 group-hover:opacity-100"
+                className="absolute top-4 right-4 bg-white dark:bg-[#111111] hover:bg-white dark:hover:bg-[#1a1a1a] text-white p-2 rounded-full backdrop-blur-sm transition-colors opacity-0 group-hover:opacity-100"
               >
                 <Edit2 size={16} />
               </button>

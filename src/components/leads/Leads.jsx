@@ -351,7 +351,7 @@ export default function Leads() {
                         e.stopPropagation();
                         setIsModalOpen(true);
                       }}
-                      className="p-1 hover:bg-white dark:bg-[#111111] rounded-full transition-colors text-gray-600 dark:text-slate-400 hover:text-teal-600 pointer-events-auto"
+                      className="p-1 hover:bg-white dark:hover:bg-[#111111] rounded-full transition-colors text-gray-600 dark:text-slate-400 hover:text-teal-600 pointer-events-auto"
                       title="Añadir nuevo lead"
                     >
                       <Plus size={18} />

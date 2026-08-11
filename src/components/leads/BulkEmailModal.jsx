@@ -159,7 +159,7 @@ export default function BulkEmailModal({ isOpen, onClose, selectedLeads, leads }
                 <button
                   onClick={() => fileInputRef.current?.click()}
                   disabled={uploading}
-                  className="flex items-center gap-2 px-4 py-2 border border-gray-300 dark:border-slate-600 rounded-lg text-gray-700 dark:text-slate-300 hover:bg-gray-50 dark:bg-[#1a1a1a] transition-colors w-full justify-center border-dashed"
+                  className="flex items-center gap-2 px-4 py-2 border border-gray-300 dark:border-slate-600 rounded-lg text-gray-700 dark:text-slate-300 hover:bg-gray-50 dark:hover:bg-[#1a1a1a] transition-colors w-full justify-center border-dashed"
                 >
                   {uploading ? <Loader className="animate-spin" size={18} /> : <Upload size={18} />}
                   {uploading ? 'Subiendo...' : 'Seleccionar imagen desde mi computadora'}

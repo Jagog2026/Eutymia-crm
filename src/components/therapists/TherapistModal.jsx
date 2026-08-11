@@ -320,7 +320,7 @@ export default function TherapistModal({ isOpen, onClose, therapist, onSave, onD
           {activeTab === 'services' && (
             <div className="space-y-3">
               {SERVICES_LIST.map((service) => (
-                <div key={service} className="flex items-center justify-between p-3 border rounded-lg hover:bg-gray-50 dark:bg-[#1a1a1a] transition-colors">
+                <div key={service} className="flex items-center justify-between p-3 border rounded-lg hover:bg-gray-50 dark:hover:bg-[#1a1a1a] transition-colors">
                   <label className="flex items-center gap-3 cursor-pointer flex-1">
                     <input
                       type="checkbox"

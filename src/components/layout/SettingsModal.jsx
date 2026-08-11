@@ -167,7 +167,7 @@ export default function SettingsModal({ isOpen, onClose, onUpdate }) {
                           <span className="text-gray-400 text-xs text-center px-2">Sin logo</span>
                         )}
                       </div>
-                      <label className="flex items-center gap-2 px-4 py-2 bg-white dark:bg-[#111111] border border-gray-300 dark:border-slate-600 rounded-lg cursor-pointer hover:bg-gray-50 dark:bg-[#1a1a1a] transition-colors">
+                      <label className="flex items-center gap-2 px-4 py-2 bg-white dark:bg-[#111111] border border-gray-300 dark:border-slate-600 rounded-lg cursor-pointer hover:bg-gray-50 dark:hover:bg-[#1a1a1a] transition-colors">
                         <Upload size={18} className="text-gray-600 dark:text-slate-400" />
                         <span className="text-sm text-gray-700 dark:text-slate-300">
                           {uploading ? 'Subiendo...' : 'Subir Logo'}

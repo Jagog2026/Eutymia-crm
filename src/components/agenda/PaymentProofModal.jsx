@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { supabase } from '../../lib/supabase';
 import { X, Check, AlertCircle, Loader, DollarSign, User, Calendar, Clock } from 'lucide-react';
 
-export default function PaymentProofModal({ isOpen, onClose, appointment, onProofUploaded }) {
+export default function PaymentProofModal({ isOpen, onClose, appointment, onSaved }) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
   const [amount, setAmount] = useState('');
@@ -34,7 +34,7 @@ export default function PaymentProofModal({ isOpen, onClose, appointment, onProo
         .from('appointments').update(updates).eq('id', appointmentId);
       if (updateError) throw updateError;
 
-      if (onProofUploaded) onProofUploaded();
+      if (onSaved) onSaved({ id: appointmentId, ...updates });
       onClose();
     } catch (err) {
       setError('Error al registrar el pago. Inténtalo de nuevo.');

@@ -2,6 +2,14 @@ import React, { useEffect, useState } from 'react';
 import { Users, Calendar, DollarSign, TrendingUp, Receipt, ArrowDown, MapPin } from 'lucide-react';
 import { supabase } from '../../lib/supabase';
 
+// Fecha local en formato YYYY-MM-DD — toISOString() convierte a UTC y puede
+// adelantar al día siguiente en zonas horarias UTC- (ej. México) después de
+// las 18:00 hora local.
+function toLocalDateStr(date) {
+  const p = (n) => String(n).padStart(2, '0');
+  return `${date.getFullYear()}-${p(date.getMonth() + 1)}-${p(date.getDate())}`;
+}
+
 function getTimeAgo(date) {
   const now = new Date();
   const diff = now - date;
@@ -104,7 +112,7 @@ export default function Dashboard({ reportsRefreshKey }) {
 
   async function fetchTodayAppointments() {
     try {
-      const today = new Date().toISOString().split('T')[0];
+      const today = toLocalDateStr(new Date());
       const { data, error } = await supabase
         .from('appointments')
         .select('id')
@@ -197,7 +205,7 @@ export default function Dashboard({ reportsRefreshKey }) {
   async function fetchUpcomingAppointments() {
     try {
       const now = new Date();
-      const today = now.toISOString().split('T')[0];
+      const today = toLocalDateStr(now);
       const currentTime = now.toTimeString().split(' ')[0];
 
       const { data, error } = await supabase
